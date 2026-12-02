@@ -469,7 +469,8 @@ hr {
 }
 
 </style>
-""", unsafe_allow_html=True)======================
+""", unsafe_allow_html=True)
+#======================
 # 8. Telegram Alert Function
 # =====================================
 
