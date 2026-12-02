@@ -1,5 +1,6 @@
-streamlit==1.68.0
-opencv-python-headless==5.0.0
-mediapipe==1.2.3
-numpy==2.4.6
-requests==2.32.4
+
+streamlit
+opencv-python-headless
+mediapipe==0.10.14
+numpy
+requests
