@@ -1,6 +1,8 @@
+
 import os
 import time
 import tempfile
+
 import cv2
 import mediapipe as mp
 import streamlit as st
@@ -11,6 +13,10 @@ from mediapipe.tasks import python
 from mediapipe.tasks.python import vision
 
 
+# =====================================
+# 1. Pose Detector
+# =====================================
+
 class PoseDetector:
     def __init__(self):
         model_path = os.path.join(
@@ -19,20 +25,28 @@ class PoseDetector:
         )
 
         options = vision.PoseLandmarkerOptions(
-            base_options=python.BaseOptions(model_asset_path=model_path),
+            base_options=python.BaseOptions(
+                model_asset_path=model_path
+            ),
             running_mode=vision.RunningMode.IMAGE,
             num_poses=1,
             min_pose_detection_confidence=0.5,
             min_pose_presence_confidence=0.5
         )
 
-        self.detector = vision.PoseLandmarker.create_from_options(options)
+        self.detector = vision.PoseLandmarker.create_from_options(
+            options
+        )
 
     def detect_pose(self, frame):
         if frame is None:
             return None
 
-        rgb_frame = cv2.cvtColor(frame, cv2.COLOR_BGR2RGB)
+        rgb_frame = cv2.cvtColor(
+            frame,
+            cv2.COLOR_BGR2RGB
+        )
+
         mp_image = mp.Image(
             image_format=mp.ImageFormat.SRGB,
             data=rgb_frame
@@ -41,7 +55,9 @@ class PoseDetector:
         results = self.detector.detect(mp_image)
 
         if results.pose_landmarks:
-            return SimpleNamespace(landmark=results.pose_landmarks[0])
+            return SimpleNamespace(
+                landmark=results.pose_landmarks[0]
+            )
 
         return None
 
@@ -49,8 +65,13 @@ class PoseDetector:
         self.detector.close()
 
 
+# =====================================
+# 2. Movement Analyzer
+# =====================================
+
 class MovementAnalyzer:
     def analyze(self, landmarks):
+
         if landmarks is None:
             return "Unknown"
 
@@ -62,29 +83,47 @@ class MovementAnalyzer:
         right_hip = points[24]
 
         required_points = [
-            left_shoulder, right_shoulder,
-            left_hip, right_hip
+            left_shoulder,
+            right_shoulder,
+            left_hip,
+            right_hip
         ]
 
         for point in required_points:
             if point.visibility < 0.6:
                 return "Unknown"
 
-        shoulder_x = (left_shoulder.x + right_shoulder.x) / 2
-        shoulder_y = (left_shoulder.y + right_shoulder.y) / 2
-        hip_x = (left_hip.x + right_hip.x) / 2
-        hip_y = (left_hip.y + right_hip.y) / 2
+        shoulder_x = (
+            left_shoulder.x + right_shoulder.x
+        ) / 2
+
+        shoulder_y = (
+            left_shoulder.y + right_shoulder.y
+        ) / 2
+
+        hip_x = (
+            left_hip.x + right_hip.x
+        ) / 2
+
+        hip_y = (
+            left_hip.y + right_hip.y
+        ) / 2
 
         horizontal = abs(shoulder_x - hip_x)
         vertical = abs(shoulder_y - hip_y)
 
         if horizontal > vertical * 1.5:
             return "Possibly Horizontal"
+
         elif vertical > horizontal * 1.5:
             return "Possibly Upright"
 
         return "Uncertain"
 
+
+# =====================================
+# 3. Fall Detector
+# =====================================
 
 class FallDetector:
     def __init__(self):
@@ -92,6 +131,7 @@ class FallDetector:
         self.change_time = None
 
     def detect(self, posture):
+
         current_time = time.time()
 
         if posture in ["Unknown", "Uncertain"]:
@@ -100,19 +140,28 @@ class FallDetector:
             return "Insufficient Data"
 
         if posture == "Possibly Horizontal":
+
             if self.previous_posture != "Possibly Horizontal":
                 self.change_time = current_time
+
             elif self.change_time is not None:
                 elapsed = current_time - self.change_time
+
                 if elapsed >= 5:
                     self.previous_posture = posture
                     return "Check Required"
+
         else:
             self.change_time = None
 
         self.previous_posture = posture
+
         return "Normal Monitoring"
 
+
+# =====================================
+# 4. Alert Manager
+# =====================================
 
 class AlertManager:
     def __init__(self, send_alert_function):
@@ -120,33 +169,44 @@ class AlertManager:
         self.alert_sent = False
 
     def process_status(self, status):
+
         if status == "Check Required":
+
             if not self.alert_sent:
                 self.send_alert(
                     "تنبيه من ElderlyCare AI\n"
                     "توجد وضعية تحتاج إلى التحقق.\n"
                     "يرجى الاطمئنان على كبير السن."
                 )
+
                 self.alert_sent = True
+
         else:
             self.alert_sent = False
 
         return status
 
-# ==============================
-# Professional ElderlyCare AI Dashboard
-# ==============================
+
+# =====================================
+# 5. Video Analyzer
+# =====================================
+
 class VideoAnalyzer:
     def __init__(self, send_alert_function):
         self.pose_detector = PoseDetector()
         self.movement_analyzer = MovementAnalyzer()
         self.fall_detector = FallDetector()
-        self.alert_manager = AlertManager(send_alert_function)
+
+        self.alert_manager = AlertManager(
+            send_alert_function
+        )
 
     def analyze_video(self, video_path):
+
         cap = cv2.VideoCapture(video_path)
 
         if not cap.isOpened():
+            self.pose_detector.close()
             raise ValueError("تعذر فتح الفيديو")
 
         frame_count = 0
@@ -154,17 +214,29 @@ class VideoAnalyzer:
 
         try:
             while True:
+
                 success, frame = cap.read()
 
                 if not success:
                     break
 
                 frame_count += 1
-                landmarks = self.pose_detector.detect_pose(frame)
-                posture = self.movement_analyzer.analyze(landmarks)
-                status = self.fall_detector.detect(posture)
 
-                self.alert_manager.process_status(status)
+                landmarks = self.pose_detector.detect_pose(
+                    frame
+                )
+
+                posture = self.movement_analyzer.analyze(
+                    landmarks
+                )
+
+                status = self.fall_detector.detect(
+                    posture
+                )
+
+                self.alert_manager.process_status(
+                    status
+                )
 
                 results.append({
                     "frame": frame_count,
@@ -177,6 +249,12 @@ class VideoAnalyzer:
             self.pose_detector.close()
 
         return results
+
+
+# =====================================
+# 6. Streamlit Configuration
+# =====================================
+
 st.set_page_config(
     page_title="ElderlyCare AI",
     page_icon="🏥",
@@ -184,9 +262,17 @@ st.set_page_config(
     initial_sidebar_state="expanded"
 )
 
+
+# =====================================
+# 7. Professional Dashboard Design
+# =====================================
+
 st.markdown("""
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap');
+
+@import url(
+'https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap'
+);
 
 html, body, [class*="css"] {
     font-family: 'Cairo', sans-serif;
@@ -284,43 +370,17 @@ div[data-testid="stFileUploader"] {
 div[data-testid="stAlert"] {
     border-radius: 12px;
 }
+
 </style>
 """, unsafe_allow_html=True)
 
 
-# Sidebar
-with st.sidebar:
-    st.markdown("## 🏥 ElderlyCare AI")
-    st.caption("AI HEALTH MONITORING")
-
-    st.divider()
-
-    page = st.radio(
-        "القائمة الرئيسية",
-        ["الرئيسية", "تحليل الفيديو", "حول النظام"]
-    )
-
-    st.divider()
-
-    st.markdown("### حالة النظام")
-    st.success("النظام جاهز للعمل")
-
-    st.caption("ElderlyCare AI © 2026")
-
-
-# Header
-st.markdown("""
-<div class="hero">
-    <h1>🏥 ElderlyCare AI</h1>
-    <p>
-        نظام ذكي لمراقبة وضعية الجسم وتحليل الحركة
-        والمساعدة في اكتشاف الحالات التي تحتاج إلى التحقق.
-    </p>
-</div>
-""", unsafe_allow_html=True)
-
+# =====================================
+# 8. Telegram Alert Function
+# =====================================
 
 def send_alert(message):
+
     token = st.secrets["TG_TOKEN"]
     chat_id = st.secrets["CHAT_ID"]
 
@@ -328,12 +388,67 @@ def send_alert(message):
 
     response = requests.post(
         url,
-        data={"chat_id": chat_id, "text": message},
+        data={
+            "chat_id": chat_id,
+            "text": message
+        },
         timeout=20
     )
 
     response.raise_for_status()
 
+
+# =====================================
+# 9. Sidebar
+# =====================================
+
+with st.sidebar:
+
+    st.markdown("## 🏥 ElderlyCare AI")
+
+    st.caption("AI HEALTH MONITORING")
+
+    st.divider()
+
+    page = st.radio(
+        "القائمة الرئيسية",
+        [
+            "الرئيسية",
+            "تحليل الفيديو",
+            "حول النظام"
+        ]
+    )
+
+    st.divider()
+
+    st.markdown("### حالة النظام")
+
+    st.success("النظام جاهز للعمل")
+
+    st.caption("ElderlyCare AI © 2026")
+
+
+# =====================================
+# 10. Main Header
+# =====================================
+
+st.markdown("""
+<div class="hero">
+
+    <h1>🏥 ElderlyCare AI</h1>
+
+    <p>
+        نظام ذكي لمراقبة وضعية الجسم وتحليل الحركة
+        والمساعدة في اكتشاف الحالات التي تحتاج إلى التحقق.
+    </p>
+
+</div>
+""", unsafe_allow_html=True)
+
+
+# =====================================
+# 11. Home Page
+# =====================================
 
 if page == "الرئيسية":
 
@@ -345,6 +460,7 @@ if page == "الرئيسية":
     col1, col2, col3 = st.columns(3)
 
     with col1:
+
         st.markdown("""
         <div class="stat-card">
             <div class="stat-title">حالة النظام</div>
@@ -353,6 +469,7 @@ if page == "الرئيسية":
         """, unsafe_allow_html=True)
 
     with col2:
+
         st.markdown("""
         <div class="stat-card">
             <div class="stat-title">تقنية التحليل</div>
@@ -361,6 +478,7 @@ if page == "الرئيسية":
         """, unsafe_allow_html=True)
 
     with col3:
+
         st.markdown("""
         <div class="stat-card">
             <div class="stat-title">التنبيهات</div>
@@ -373,7 +491,14 @@ if page == "الرئيسية":
         unsafe_allow_html=True
     )
 
-    st.info("انتقل إلى صفحة تحليل الفيديو لبدء تحليل مقطع فيديو.")
+    st.info(
+        "انتقل إلى صفحة تحليل الفيديو لبدء تحليل مقطع فيديو."
+    )
+
+
+# =====================================
+# 12. Video Analysis Page
+# =====================================
 
 elif page == "تحليل الفيديو":
 
@@ -397,29 +522,42 @@ elif page == "تحليل الفيديو":
     if st.button("🚀 ابدأ تحليل الفيديو"):
 
         if video is None:
+
             st.warning("يرجى رفع فيديو أولاً.")
 
         else:
+
             video_path = None
 
             try:
+                suffix = os.path.splitext(video.name)[1]
+
+                if not suffix:
+                    suffix = ".mp4"
+
                 with tempfile.NamedTemporaryFile(
                     delete=False,
-                    suffix=".mp4"
+                    suffix=suffix
                 ) as temp:
+
                     temp.write(video.getvalue())
                     video_path = temp.name
 
                 with st.spinner("جاري تحليل الفيديو..."):
 
                     system = VideoAnalyzer(send_alert)
-                    results = system.analyze_video(video_path)
+
+                    results = system.analyze_video(
+                        video_path
+                    )
 
                 if results:
 
                     last = results[-1]
 
-                    st.success("اكتمل تحليل الفيديو بنجاح")
+                    st.success(
+                        "اكتمل تحليل الفيديو بنجاح"
+                    )
 
                     st.markdown(
                         '<div class="section-title">نتائج التحليل</div>',
@@ -444,16 +582,23 @@ elif page == "تحليل الفيديو":
                     )
 
                     if last["status"] == "Check Required":
+
                         st.warning(
                             "توجد وضعية تحتاج إلى التحقق البشري. "
                             "تم إرسال التنبيه إلى Telegram."
                         )
 
                     elif last["status"] == "Normal Monitoring":
-                        st.success("النظام لم يرصد حالة تستدعي التحقق حالياً.")
+
+                        st.success(
+                            "النظام لم يرصد حالة تستدعي التحقق حالياً."
+                        )
 
                     else:
-                        st.info("البيانات غير كافية لتحديد الوضعية.")
+
+                        st.info(
+                            "البيانات غير كافية لتحديد الوضعية."
+                        )
 
                     st.info(
                         "هذه النتائج مساعدة للمراقبة وليست تشخيصاً طبياً. "
@@ -461,14 +606,26 @@ elif page == "تحليل الفيديو":
                     )
 
                 else:
-                    st.warning("لم يتم العثور على إطارات قابلة للتحليل.")
+
+                    st.warning(
+                        "لم يتم العثور على إطارات قابلة للتحليل."
+                    )
 
             except Exception as e:
-                st.error(f"حدث خطأ أثناء التحليل: {e}")
+
+                st.error(
+                    f"حدث خطأ أثناء التحليل: {e}"
+                )
 
             finally:
+
                 if video_path and os.path.exists(video_path):
                     os.remove(video_path)
+
+
+# =====================================
+# 13. About Page
+# =====================================
 
 elif page == "حول النظام":
 
@@ -482,6 +639,7 @@ elif page == "حول النظام":
     وتحليل الصور لمراقبة وضعية الجسم.
 
     **التقنيات المستخدمة:**
+
     - Python
     - MediaPipe Pose
     - OpenCV
@@ -489,8 +647,7 @@ elif page == "حول النظام":
     - Telegram Bot API
 
     **الهدف:**
+
     المساعدة في ملاحظة وضعيات الجسم التي قد تحتاج إلى
     التحقق البشري وإرسال تنبيه عند الحاجة.
     """)
-
-
