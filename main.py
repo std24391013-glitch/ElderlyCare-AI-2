@@ -202,9 +202,8 @@ class LiveCameraProcessor(VideoProcessorBase):
         except requests.RequestException:
             return False
 
-    def recv(self, frame):
-    image = frame.to_ndarray(format="bgr24")
-
+        def recv(self, frame):
+        image = frame.to_ndarray(format="bgr24")
     landmarks = self.pose_detector.detect_pose(image)
     posture = self.movement_analyzer.analyze(landmarks)
     status = self.fall_detector.detect(posture)
