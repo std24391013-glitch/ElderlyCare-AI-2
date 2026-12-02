@@ -150,7 +150,7 @@ class FallDetector:
             elif self.change_time is not None:
                 elapsed = current_time - self.change_time
 
-                if elapsed >= 5:
+                if elapsed >= 2:
                     self.previous_posture = posture
                     return "Check Required"
 
