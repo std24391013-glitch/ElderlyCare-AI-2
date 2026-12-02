@@ -754,7 +754,7 @@ elif page == "الكاميرا المباشرة":
     },
     "audio": False
 },
-        },
+        
         async_processing=True
     )
 
