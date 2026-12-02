@@ -529,14 +529,44 @@ with st.sidebar:
 # =====================================
 
 st.markdown("""
-<div class="hero">
-    <h1>🏥 ElderlyCare AI</h1>
-    <h3>Intelligent Elderly Monitoring System</h3>
-    <p>
-        AI-powered posture analysis and movement monitoring
-        to help identify situations that may require human attention.
+<div class="hero" style="
+    min-height: 260px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    text-align: center;
+">
+    <div style="
+        color: #35e5ed;
+        font-size: 15px;
+        font-weight: 700;
+        letter-spacing: 3px;
+    ">
+        AI HEALTH MONITORING
+    </div>
+
+    <h1 style="
+        font-size: 46px;
+        margin: 12px 0;
+    ">
+        ElderlyCare <span style="color:#20d9df;">AI</span>
+    </h1>
+
+    <h3 style="color:#d9f7ff;">
+        Intelligent Elderly Monitoring System
+    </h3>
+
+    <p style="font-size:19px;">
+        نظام ذكي لمراقبة وضعية الجسم وتحليل الحركة
     </p>
-    <span>AI HEALTH MONITORING</span>
+
+    <p style="
+        color:#55e8dc;
+        font-size:18px;
+        font-weight:700;
+    ">
+        معاً .. لسلامة كبار السن
+    </p>
 </div>
 """, unsafe_allow_html=True)
 
