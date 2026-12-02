@@ -194,7 +194,7 @@ class LiveCameraProcessor(VideoProcessorBase):
                     "chat_id": self.chat_id,
                     "text": message
                 },
-                timeout=10
+                timeout=3
             )
             response.raise_for_status()
             return True
