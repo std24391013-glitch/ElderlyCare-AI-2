@@ -746,10 +746,14 @@ elif page == "الكاميرا المباشرة":
             chat_id
         ),
         media_stream_constraints={
-            "video": {
-                "facingMode": facing_mode
-            },
-            "audio": False
+    "video": {
+        "facingMode": facing_mode,
+        "width": {"ideal": 1280},
+        "height": {"ideal": 720},
+        "frameRate": {"ideal": 30}
+    },
+    "audio": False
+},
         },
         async_processing=True
     )
