@@ -164,6 +164,86 @@ class FallDetector:
 # Live Camera Processor
 # =====================================
 
+class LiveCameraProcessor(VideoProcessorBase):
+
+    def __init__(self, token, chat_id):
+        self.pose_detector = PoseDetector()
+        self.movement_analyzer = MovementAnalyzer()
+        self.fall_detector = FallDetector()
+
+        self.token = token
+        self.chat_id = chat_id
+
+        self.alert_sent = False
+        self.latest_posture = "Waiting"
+        self.latest_status = "Waiting"
+
+    def send_telegram_alert(self):
+        url = f"https://api.telegram.org/bot{self.token}/sendMessage"
+
+        message = (
+            "تنبيه من ElderlyCare AI\n"
+            "تم رصد وضعية أفقية مستمرة.\n"
+            "يرجى الاطمئنان على الشخص والتحقق من حالته."
+        )
+
+        try:
+            response = requests.post(
+                url,
+                data={
+                    "chat_id": self.chat_id,
+                    "text": message
+                },
+                timeout=10
+            )
+            response.raise_for_status()
+            return True
+
+        except requests.RequestException:
+            return False
+
+    def recv(self, frame):
+        image = frame.to_ndarray(format="bgr24")
+
+        landmarks = self.pose_detector.detect_pose(image)
+        posture = self.movement_analyzer.analyze(landmarks)
+        status = self.fall_detector.detect(posture)
+
+        self.latest_posture = posture
+        self.latest_status = status
+
+        if status == "Check Required":
+            if not self.alert_sent:
+                if self.send_telegram_alert():
+                    self.alert_sent = True
+        else:
+            self.alert_sent = False
+
+        cv2.putText(
+            image,
+            f"Posture: {posture}",
+            (20, 40),
+            cv2.FONT_HERSHEY_SIMPLEX,
+            0.7,
+            (0, 255, 0),
+            2
+        )
+
+        cv2.putText(
+            image,
+            f"Status: {status}",
+            (20, 80),
+            cv2.FONT_HERSHEY_SIMPLEX,
+            0.7,
+            (0, 255, 0),
+            2
+        )
+
+        return av.VideoFrame.from_ndarray(
+            image,
+            format="bgr24"
+        )
+
 
     
 # =====================================
