@@ -164,25 +164,6 @@ class FallDetector:
 # Live Camera Processor
 # =====================================
 
-class LiveCameraProcessor(VideoProcessorBase):
-
-    def __init__(self):
-        self.pose_detector = PoseDetector()
-        self.movement_analyzer = MovementAnalyzer()
-        self.fall_detector = FallDetector()
-
-        self.latest_posture = "Waiting"
-        self.latest_status = "Waiting"
-
-    def recv(self, frame):
-
-        image = frame.to_ndarray(format="bgr24")
-
-        landmarks = self.pose_detector.detect_pose(image)
-
-        posture = self.movement_analyzer.analyze(
-            landmarks
-        )
 
         status = self.fall_detector.detect(posture)
 
@@ -201,18 +182,7 @@ class LiveCameraProcessor(VideoProcessorBase):
 
         cv2.putText(
             image,
-            f"Status: {status}",
-            (20, 80),
-            cv2.FONT_HERSHEY_SIMPLEX,
-            0.8,
-            (0, 255, 0),
-            2
-        )
-
-        return av.VideoFrame.from_ndarray(
-            image,
-            format="bgr24"
-        )
+            f"Status: {st
 
 
 # =====================================
