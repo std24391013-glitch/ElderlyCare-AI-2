@@ -7,6 +7,7 @@ import cv2
 import mediapipe as mp
 import streamlit as st
 import requests
+from streamlit_webrtc import webrtc_streamer, WebRtcMode, VideoProcessorBase
 
 from types import SimpleNamespace
 from mediapipe.tasks import python
