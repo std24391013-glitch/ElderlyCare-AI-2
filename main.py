@@ -582,45 +582,34 @@ if page == "الرئيسية":
         unsafe_allow_html=True
     )
 
-    col1, col2, col3 = st.columns(3)
+        col1, col2, col3 = st.columns(3)
 
     with col1:
-
         st.markdown("""
         <div class="stat-card">
-            <div class="stat-title">حالة النظام</div>
-            <div class="stat-value">🟢 جاهز</div>
+            <div class="stat-title">🟢 حالة النظام</div>
+            <div class="stat-value">جاهز للمراقبة</div>
+            <p style="color:#8db5c9;">System Ready</p>
         </div>
         """, unsafe_allow_html=True)
 
     with col2:
-
         st.markdown("""
         <div class="stat-card">
-            <div class="stat-title">تقنية التحليل</div>
+            <div class="stat-title">🧠 تقنية الذكاء الاصطناعي</div>
             <div class="stat-value">MediaPipe AI</div>
+            <p style="color:#8db5c9;">Body Pose Detection</p>
         </div>
         """, unsafe_allow_html=True)
 
     with col3:
-
         st.markdown("""
         <div class="stat-card">
-            <div class="stat-title">التنبيهات</div>
+            <div class="stat-title">🔔 نظام التنبيهات</div>
             <div class="stat-value">Telegram</div>
+            <p style="color:#8db5c9;">Alert Notification</p>
         </div>
         """, unsafe_allow_html=True)
-
-    st.markdown(
-        '<div class="section-title">ابدأ مراقبة الحركة</div>',
-        unsafe_allow_html=True
-    )
-
-    st.info(
-        "انتقل إلى صفحة تحليل الفيديو لبدء تحليل مقطع فيديو."
-    )
-
-
 # =====================================
 # 12. Video Analysis Page
 # =====================================
