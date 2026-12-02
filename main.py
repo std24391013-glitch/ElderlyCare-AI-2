@@ -735,10 +735,16 @@ elif page == "الكاميرا المباشرة":
         else "user"
     )
 
+    token = st.secrets["TG_TOKEN"]
+    chat_id = st.secrets["CHAT_ID"]
+
     webrtc_streamer(
         key=f"elderlycare-camera-{facing_mode}",
         mode=WebRtcMode.SENDRECV,
-        video_processor_factory=LiveCameraProcessor,
+        video_processor_factory=lambda: LiveCameraProcessor(
+            token,
+            chat_id
+        ),
         media_stream_constraints={
             "video": {
                 "facingMode": facing_mode
@@ -748,9 +754,7 @@ elif page == "الكاميرا المباشرة":
         async_processing=True
     )
 
-    st.info(
-        "التحليل تجريبي ويحتاج إلى تحقق بشري عند ظهور حالة مقلقة."
-    )
+    
     # =====================================
 # 13. About Page
 # =====================================
