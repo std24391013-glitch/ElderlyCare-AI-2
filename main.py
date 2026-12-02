@@ -682,7 +682,48 @@ elif page == "تحليل الفيديو":
 # =====================================
 # 13. About Page
 # =====================================
+# =====================================
+# Live Camera Page
+# =====================================
 
+elif page == "الكاميرا المباشرة":
+
+    st.markdown(
+        '<div class="section-title">📷 الكاميرا المباشرة</div>',
+        unsafe_allow_html=True
+    )
+
+    st.write(
+        "اختر الكاميرا لبدء مراقبة وضعية الجسم وتحليل الحركة."
+    )
+
+    camera_choice = st.selectbox(
+        "اختر نوع الكاميرا",
+        ["الخلفية", "الأمامية"]
+    )
+
+    facing_mode = (
+        "environment"
+        if camera_choice == "الخلفية"
+        else "user"
+    )
+
+    webrtc_streamer(
+        key=f"elderlycare-camera-{facing_mode}",
+        mode=WebRtcMode.SENDRECV,
+        video_processor_factory=LiveCameraProcessor,
+        media_stream_constraints={
+            "video": {
+                "facingMode": facing_mode
+            },
+            "audio": False
+        },
+        async_processing=True
+    )
+
+    st.info(
+        "التحليل تجريبي ويحتاج إلى تحقق بشري عند ظهور حالة مقلقة."
+    )
 elif page == "حول النظام":
 
     st.markdown(
