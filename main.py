@@ -434,14 +434,13 @@ with st.sidebar:
 
 st.markdown("""
 <div class="hero">
-
     <h1>🏥 ElderlyCare AI</h1>
-
+    <h3>Intelligent Elderly Monitoring System</h3>
     <p>
-        نظام ذكي لمراقبة وضعية الجسم وتحليل الحركة
-        والمساعدة في اكتشاف الحالات التي تحتاج إلى التحقق.
+        AI-powered posture analysis and movement monitoring
+        to help identify situations that may require human attention.
     </p>
-
+    <span>AI HEALTH MONITORING</span>
 </div>
 """, unsafe_allow_html=True)
 
