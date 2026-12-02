@@ -133,6 +133,326 @@ class AlertManager:
 
         return status
 
+# ==============================
+# Professional ElderlyCare AI Dashboard
+# ==============================
+
+st.set_page_config(
+    page_title="ElderlyCare AI",
+    page_icon="🏥",
+    layout="wide",
+    initial_sidebar_state="expanded"
+)
+
+st.markdown("""
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap');
+
+html, body, [class*="css"] {
+    font-family: 'Cairo', sans-serif;
+}
+
+.stApp {
+    background: #0b1220;
+    color: #f1f5f9;
+}
+
+header[data-testid="stHeader"] {
+    background: transparent;
+}
+
+.block-container {
+    padding-top: 2rem;
+    max-width: 1200px;
+}
+
+[data-testid="stSidebar"] {
+    background: #111c2e;
+    border-right: 1px solid #26364b;
+}
+
+.hero {
+    background: linear-gradient(120deg, #142b42, #123d4b);
+    padding: 30px;
+    border-radius: 18px;
+    border: 1px solid #28576a;
+    margin-bottom: 25px;
+}
+
+.hero h1 {
+    color: #ffffff;
+    font-size: 34px;
+    font-weight: 800;
+    margin-bottom: 8px;
+}
+
+.hero p {
+    color: #b8d4df;
+    font-size: 16px;
+}
+
+.stat-card {
+    background: #142033;
+    border: 1px solid #263a52;
+    border-radius: 15px;
+    padding: 20px;
+    min-height: 115px;
+}
+
+.stat-title {
+    color: #9aafc5;
+    font-size: 14px;
+}
+
+.stat-value {
+    color: #ffffff;
+    font-size: 23px;
+    font-weight: 800;
+    margin-top: 10px;
+}
+
+.section-title {
+    color: #eaf4fb;
+    font-size: 21px;
+    font-weight: 700;
+    margin: 25px 0 12px 0;
+}
+
+div.stButton > button {
+    background: linear-gradient(90deg, #0e9f9a, #0b8290);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    height: 48px;
+    font-weight: 700;
+    width: 100%;
+}
+
+div.stButton > button:hover {
+    background: #087d83;
+    color: white;
+    border: none;
+}
+
+div[data-testid="stFileUploader"] {
+    background: #142033;
+    border: 1px dashed #3c7280;
+    border-radius: 14px;
+    padding: 15px;
+}
+
+div[data-testid="stAlert"] {
+    border-radius: 12px;
+}
+</style>
+""", unsafe_allow_html=True)
+
+
+# Sidebar
+with st.sidebar:
+    st.markdown("## 🏥 ElderlyCare AI")
+    st.caption("AI HEALTH MONITORING")
+
+    st.divider()
+
+    page = st.radio(
+        "القائمة الرئيسية",
+        ["الرئيسية", "تحليل الفيديو", "حول النظام"]
+    )
+
+    st.divider()
+
+    st.markdown("### حالة النظام")
+    st.success("النظام جاهز للعمل")
+
+    st.caption("ElderlyCare AI © 2026")
+
+
+# Header
+st.markdown("""
+<div class="hero">
+    <h1>🏥 ElderlyCare AI</h1>
+    <p>
+        نظام ذكي لمراقبة وضعية الجسم وتحليل الحركة
+        والمساعدة في اكتشاف الحالات التي تحتاج إلى التحقق.
+    </p>
+</div>
+""", unsafe_allow_html=True)
+
+
+def send_alert(message):
+    token = st.secrets["TG_TOKEN"]
+    chat_id = st.secrets["CHAT_ID"]
+
+    url = f"https://api.telegram.org/bot{token}/sendMessage"
+
+    response = requests.post(
+        url,
+        data={"chat_id": chat_id, "text": message},
+        timeout=20
+    )
+
+    response.raise_for_status()
+
+
+if page == "الرئيسية":
+
+    st.markdown(
+        '<div class="section-title">لوحة المراقبة الرئيسية</div>',
+        unsafe_allow_html=True
+    )
+
+    col1, col2, col3 = st.columns(3)
+
+    with col1:
+        st.markdown("""
+        <div class="stat-card">
+            <div class="stat-title">حالة النظام</div>
+            <div class="stat-value">🟢 جاهز</div>
+        </div>
+        """, unsafe_allow_html=True)
+
+    with col2:
+        st.markdown("""
+        <div class="stat-card">
+            <div class="stat-title">تقنية التحليل</div>
+            <div class="stat-value">MediaPipe AI</div>
+        </div>
+        """, unsafe_allow_html=True)
+
+    with col3:
+        st.markdown("""
+        <div class="stat-card">
+            <div class="stat-title">التنبيهات</div>
+            <div class="stat-value">Telegram</div>
+        </div>
+        """, unsafe_allow_html=True)
+
+    st.markdown(
+        '<div class="section-title">ابدأ مراقبة الحركة</div>',
+        unsafe_allow_html=True
+    )
+
+    st.info("انتقل إلى صفحة تحليل الفيديو لبدء تحليل مقطع فيديو.")
+
+elif page == "تحليل الفيديو":
+
+    st.markdown(
+        '<div class="section-title">🎥 تحليل الفيديو</div>',
+        unsafe_allow_html=True
+    )
+
+    st.write(
+        "ارفع مقطع فيديو ليقوم النظام بتحليل وضعية الجسم."
+    )
+
+    video = st.file_uploader(
+        "اختر ملف الفيديو",
+        type=["mp4", "avi", "mov"]
+    )
+
+    if video is not None:
+        st.video(video)
+
+    if st.button("🚀 ابدأ تحليل الفيديو"):
+
+        if video is None:
+            st.warning("يرجى رفع فيديو أولاً.")
+
+        else:
+            video_path = None
+
+            try:
+                with tempfile.NamedTemporaryFile(
+                    delete=False,
+                    suffix=".mp4"
+                ) as temp:
+                    temp.write(video.getvalue())
+                    video_path = temp.name
+
+                with st.spinner("جاري تحليل الفيديو..."):
+
+                    system = VideoAnalyzer(send_alert)
+                    results = system.analyze_video(video_path)
+
+                if results:
+
+                    last = results[-1]
+
+                    st.success("اكتمل تحليل الفيديو بنجاح")
+
+                    st.markdown(
+                        '<div class="section-title">نتائج التحليل</div>',
+                        unsafe_allow_html=True
+                    )
+
+                    c1, c2, c3 = st.columns(3)
+
+                    c1.metric(
+                        "عدد الإطارات",
+                        len(results)
+                    )
+
+                    c2.metric(
+                        "آخر وضعية",
+                        last["posture"]
+                    )
+
+                    c3.metric(
+                        "حالة النظام",
+                        last["status"]
+                    )
+
+                    if last["status"] == "Check Required":
+                        st.warning(
+                            "توجد وضعية تحتاج إلى التحقق البشري. "
+                            "تم إرسال التنبيه إلى Telegram."
+                        )
+
+                    elif last["status"] == "Normal Monitoring":
+                        st.success("النظام لم يرصد حالة تستدعي التحقق حالياً.")
+
+                    else:
+                        st.info("البيانات غير كافية لتحديد الوضعية.")
+
+                    st.info(
+                        "هذه النتائج مساعدة للمراقبة وليست تشخيصاً طبياً. "
+                        "يجب التحقق البشري من أي حالة مقلقة."
+                    )
+
+                else:
+                    st.warning("لم يتم العثور على إطارات قابلة للتحليل.")
+
+            except Exception as e:
+                st.error(f"حدث خطأ أثناء التحليل: {e}")
+
+            finally:
+                if video_path and os.path.exists(video_path):
+                    os.remove(video_path)
+
+elif page == "حول النظام":
+
+    st.markdown(
+        '<div class="section-title">حول ElderlyCare AI</div>',
+        unsafe_allow_html=True
+    )
+
+    st.write("""
+    ElderlyCare AI هو نظام تجريبي يعتمد على تقنيات الذكاء الاصطناعي
+    وتحليل الصور لمراقبة وضعية الجسم.
+
+    **التقنيات المستخدمة:**
+    - Python
+    - MediaPipe Pose
+    - OpenCV
+    - Streamlit
+    - Telegram Bot API
+
+    **الهدف:**
+    المساعدة في ملاحظة وضعيات الجسم التي قد تحتاج إلى
+    التحقق البشري وإرسال تنبيه عند الحاجة.
+    """)
+
 
 class VideoAnalyzer:
     def __init__(self, send_alert_function):
@@ -177,71 +497,3 @@ class VideoAnalyzer:
         return results
 
 
-# ==============================
-# Streamlit Application
-# ==============================
-
-st.set_page_config(
-    page_title="ElderlyCare AI",
-    page_icon="🏥"
-)
-
-st.title("🏥 ElderlyCare AI")
-st.write(
-    "نظام ذكي لتحليل وضعية الجسم وإرسال تنبيهات عند الحاجة للتحقق."
-)
-
-
-def send_alert(message):
-    token = st.secrets["TG_TOKEN"]
-    chat_id = st.secrets["CHAT_ID"]
-
-    url = f"https://api.telegram.org/bot{token}/sendMessage"
-
-    response = requests.post(
-        url,
-        data={"chat_id": chat_id, "text": message},
-        timeout=20
-    )
-
-    response.raise_for_status()
-
-
-video = st.file_uploader(
-    "ارفع فيديو للتحليل",
-    type=["mp4", "avi", "mov"]
-)
-
-if st.button("ابدأ التحليل"):
-    if video is None:
-        st.warning("يرجى رفع فيديو أولاً")
-    else:
-        video_path = None
-
-        try:
-            with tempfile.NamedTemporaryFile(
-                delete=False,
-                suffix=".mp4"
-            ) as temp:
-                temp.write(video.read())
-                video_path = temp.name
-
-            with st.spinner("جاري تحليل الفيديو..."):
-                system = VideoAnalyzer(send_alert)
-                results = system.analyze_video(video_path)
-
-            st.success("اكتمل تحليل الفيديو")
-            st.write("عدد الإطارات:", len(results))
-
-            if results:
-                st.write("آخر وضعية:", results[-1]["posture"])
-                st.write("حالة النظام:", results[-1]["status"])
-
-            st.info("النتيجة تحتاج إلى تحقق بشري.")
-
-        except Exception as e:
-            st.error(f"حدث خطأ: {e}")
-
-        finally:
-            if video_path and os.path.exists(video_path):
-                os.remove(video_path)
