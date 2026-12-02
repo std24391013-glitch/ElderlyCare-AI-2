@@ -356,17 +356,14 @@ st.set_page_config(
 
 st.markdown("""
 <style>
-
-@import url(
-'https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap'
-);
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap');
 
 html, body, [class*="css"] {
     font-family: 'Cairo', sans-serif;
 }
 
 .stApp {
-    background: #0b1220;
+    background: radial-gradient(circle at top right, #123b58, #061326 55%, #020817);
     color: #f1f5f9;
 }
 
@@ -375,94 +372,104 @@ header[data-testid="stHeader"] {
 }
 
 .block-container {
-    padding-top: 2rem;
-    max-width: 1200px;
+    padding-top: 1.5rem;
+    max-width: 1450px;
 }
 
 [data-testid="stSidebar"] {
-    background: #111c2e;
-    border-right: 1px solid #26364b;
+    background: linear-gradient(180deg, #0b2440, #061326);
+    border-right: 1px solid #087e9b;
 }
 
 .hero {
-    background: linear-gradient(120deg, #142b42, #123d4b);
-    padding: 30px;
-    border-radius: 18px;
-    border: 1px solid #28576a;
+    background: linear-gradient(110deg, #082b4d, #07516a);
+    padding: 35px;
+    border-radius: 22px;
+    border: 1px solid #00c5df;
     margin-bottom: 25px;
+    box-shadow: 0 8px 30px #00bcd433;
 }
 
 .hero h1 {
-    color: #ffffff;
-    font-size: 34px;
+    color: white;
+    font-size: 38px;
     font-weight: 800;
-    margin-bottom: 8px;
 }
 
 .hero p {
-    color: #b8d4df;
-    font-size: 16px;
+    color: #c6eaf4;
+    font-size: 17px;
 }
 
 .stat-card {
-    background: #142033;
-    border: 1px solid #263a52;
-    border-radius: 15px;
-    padding: 20px;
-    min-height: 115px;
+    background: linear-gradient(135deg, #102c4b, #123d5b);
+    border: 1px solid #087e9b;
+    border-radius: 18px;
+    padding: 23px;
+    min-height: 125px;
+    box-shadow: 0 5px 20px #001a3040;
 }
 
 .stat-title {
-    color: #9aafc5;
-    font-size: 14px;
+    color: #a8c9dc;
+    font-size: 15px;
 }
 
 .stat-value {
     color: #ffffff;
-    font-size: 23px;
+    font-size: 24px;
     font-weight: 800;
-    margin-top: 10px;
+    margin-top: 12px;
 }
 
 .section-title {
-    color: #eaf4fb;
-    font-size: 21px;
-    font-weight: 700;
-    margin: 25px 0 12px 0;
+    color: #e8faff;
+    font-size: 23px;
+    font-weight: 800;
+    margin: 28px 0 15px 0;
 }
 
 div.stButton > button {
-    background: linear-gradient(90deg, #0e9f9a, #0b8290);
+    background: linear-gradient(100deg, #00b9bd, #087fae);
     color: white;
-    border: none;
-    border-radius: 10px;
-    height: 48px;
-    font-weight: 700;
-    width: 100%;
+    border: 1px solid #25dbea;
+    border-radius: 13px;
+    min-height: 48px;
+    font-weight: 800;
+    transition: 0.25s;
 }
 
 div.stButton > button:hover {
-    background: #087d83;
+    background: linear-gradient(100deg, #00d5c8, #079bc4);
     color: white;
-    border: none;
+    border: 1px solid #ffffff;
+    transform: translateY(-2px);
 }
 
 div[data-testid="stFileUploader"] {
-    background: #142033;
-    border: 1px dashed #3c7280;
-    border-radius: 14px;
+    background: #102943;
+    border: 1px dashed #16b9d0;
+    border-radius: 16px;
     padding: 15px;
 }
 
 div[data-testid="stAlert"] {
-    border-radius: 12px;
+    border-radius: 13px;
+}
+
+[data-testid="stMetric"] {
+    background: #102943;
+    border: 1px solid #087e9b;
+    border-radius: 14px;
+    padding: 15px;
+}
+
+hr {
+    border-color: #1b526c;
 }
 
 </style>
-""", unsafe_allow_html=True)
-
-
-# =====================================
+""", unsafe_allow_html=True)======================
 # 8. Telegram Alert Function
 # =====================================
 
