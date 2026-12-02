@@ -165,26 +165,7 @@ class FallDetector:
 # =====================================
 
 
-        status = self.fall_detector.detect(posture)
-
-        self.latest_posture = posture
-        self.latest_status = status
-
-        cv2.putText(
-            image,
-            f"Posture: {posture}",
-            (20, 40),
-            cv2.FONT_HERSHEY_SIMPLEX,
-            0.8,
-            (0, 255, 0),
-            2
-        )
-
-        cv2.putText(
-            image,
-            f"Status: {st
-
-
+    
 # =====================================
 # 4. Alert Manager
 # =====================================
