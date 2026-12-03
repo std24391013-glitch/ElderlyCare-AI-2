@@ -2,151 +2,138 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ElderlyCare 3D Skeleton</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>3D Skeleton Viewer</title>
 
-    <style>
-        body {
-            margin: 0;
-            background: #101820;
-            overflow: hidden;
-            font-family: Arial, sans-serif;
-        }
-
-        #viewer {
-            width: 100vw;
-            height: 100vh;
-        }
-
-        #message {
-            position: absolute;
-            top: 15px;
-            left: 15px;
-            color: white;
-            background: #263746;
-            padding: 12px;
-            border-radius: 8px;
-            z-index: 2;
-        }
-    </style>
-
-    <script type="importmap">
-    {
-        "imports": {
-            "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
-            "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
-        }
-    }
-    </script>
+<style>
+html, body {
+    margin: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: #101820;
+}
+#viewer {
+    width: 100%;
+    height: 100%;
+}
+#message {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    z-index: 5;
+    color: white;
+    background: #263746;
+    padding: 10px;
+    border-radius: 8px;
+}
+</style>
 </head>
 
 <body>
-    <div id="message">Loading 3D Skeleton...</div>
-    <div id="viewer"></div>
+<div id="message">Loading 3D Skeleton...</div>
+<div id="viewer"></div>
 
-    <script type="module">
-        import * as THREE from "three";
-        import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
-        import { OrbitControls } from "three/addons/controls/OrbitControls.js";
+<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/examples/js/loaders/GLTFLoader.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/examples/js/controls/OrbitControls.js"></script>
 
-        const scene = new THREE.Scene();
-        scene.background = new THREE.Color(0x101820);
+<script>
+const message = document.getElementById("message");
 
-        const camera = new THREE.PerspectiveCamera(
-            45,
-            window.innerWidth / window.innerHeight,
-            0.1,
-            100
-        );
+if (!window.THREE) {
+    message.textContent = "Three.js failed to load";
+} else if (!THREE.GLTFLoader) {
+    message.textContent = "GLTFLoader failed to load";
+} else {
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color(0x101820);
 
-        camera.position.set(0, 1, 4);
+    const camera = new THREE.PerspectiveCamera(
+        45,
+        window.innerWidth / window.innerHeight,
+        0.1,
+        100
+    );
 
-        const renderer = new THREE.WebGLRenderer({
-            antialias: true
-        });
+    camera.position.set(0, 0.5, 4);
 
-        renderer.setSize(window.innerWidth, window.innerHeight);
-        renderer.setPixelRatio(window.devicePixelRatio);
-        document.getElementById("viewer").appendChild(renderer.domElement);
+    const renderer = new THREE.WebGLRenderer({
+        antialias: true
+    });
 
-        const controls = new OrbitControls(camera, renderer.domElement);
-        controls.target.set(0, 1, 0);
-        controls.update();
+    renderer.setSize(
+        window.innerWidth,
+        window.innerHeight
+    );
 
-        scene.add(new THREE.HemisphereLight(0xffffff, 0x444444, 2));
+    renderer.setPixelRatio(window.devicePixelRatio);
 
-        const light = new THREE.DirectionalLight(0xffffff, 2);
-        light.position.set(3, 5, 4);
-        scene.add(light);
+    document.getElementById("viewer").appendChild(
+        renderer.domElement
+    );
 
-        const loader = new GLTFLoader();
-        const clock = new THREE.Clock();
+    scene.add(
+        new THREE.HemisphereLight(0xffffff, 0x444444, 2)
+    );
 
-        let mixer = null;
+    const light = new THREE.DirectionalLight(0xffffff, 2);
+    light.position.set(3, 5, 4);
+    scene.add(light);
 
-        loader.load(
-            "https://raw.githubusercontent.com/std24391013-glitch/ElderlyCare-AI-2/main/lod0.glb",
+    const loader = new THREE.GLTFLoader();
 
-            function (gltf) {
-                const model = gltf.scene;
+    loader.load(
+        "https://raw.githubusercontent.com/std24391013-glitch/ElderlyCare-AI-2/main/lod0.glb",
 
-                scene.add(model);
+        function(gltf) {
+            const model = gltf.scene;
 
-                const box = new THREE.Box3().setFromObject(model);
-                const center = box.getCenter(new THREE.Vector3());
-                const size = box.getSize(new THREE.Vector3());
+            scene.add(model);
 
-                model.position.sub(center);
+            const box = new THREE.Box3().setFromObject(model);
+            const center = box.getCenter(new THREE.Vector3());
+            const size = box.getSize(new THREE.Vector3());
 
-                const maxDimension = Math.max(size.x, size.y, size.z);
-                const scale = 2.5 / maxDimension;
-                model.scale.setScalar(scale);
+            model.position.sub(center);
 
-                camera.position.set(0, 0.5, 4);
-                controls.target.set(0, 0, 0);
-                controls.update();
+            const scale = 2.5 / Math.max(
+                size.x,
+                size.y,
+                size.z
+            );
 
-                if (gltf.animations.length > 0) {
-                    mixer = new THREE.AnimationMixer(model);
-                    const action = mixer.clipAction(gltf.animations[0]);
-                    action.play();
-                }
+            model.scale.setScalar(scale);
 
-                document.getElementById("message").textContent =
-                    "3D Skeleton Loaded";
-            },
+            message.textContent = "3D Skeleton Loaded";
+        },
 
-            undefined,
+        undefined,
 
-            function (error) {
-                console.error(error);
-                document.getElementById("message").textContent =
-                    "Could not load skeleton model";
-            }
-        );
-
-        function animate() {
-            requestAnimationFrame(animate);
-
-            const delta = clock.getDelta();
-
-            if (mixer) {
-                mixer.update(delta);
-            }
-
-            controls.update();
-            renderer.render(scene, camera);
+        function(error) {
+            console.error(error);
+            message.textContent = "Could not load skeleton model";
         }
+    );
 
-        animate();
+    function animate() {
+        requestAnimationFrame(animate);
+        renderer.render(scene, camera);
+    }
 
-        window.addEventListener("resize", () => {
-            camera.aspect = window.innerWidth / window.innerHeight;
-            camera.updateProjectionMatrix();
-            renderer.setSize(window.innerWidth, window.innerHeight);
-        });
-    </script>
+    animate();
+
+    window.addEventListener("resize", function() {
+        camera.aspect = window.innerWidth / window.innerHeight;
+        camera.updateProjectionMatrix();
+
+        renderer.setSize(
+            window.innerWidth,
+            window.innerHeight
+        );
+    });
+}
+</script>
 </body>
 </html>
-
