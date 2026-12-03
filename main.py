@@ -244,7 +244,21 @@ class LiveCameraProcessor(VideoProcessorBase):
             ]
 
             height, width = image.shape[:2]
-
+            bone_labels = {
+                0: "Head | الرأس",
+                11: "Left Shoulder | الكتف الأيسر",
+                12: "Right Shoulder | الكتف الأيمن",
+                13: "Left Elbow | المرفق الأيسر",
+                14: "Right Elbow | المرفق الأيمن",
+                15: "Left Wrist | الرسغ الأيسر",
+                16: "Right Wrist | الرسغ الأيمن",
+                23: "Left Hip | الورك الأيسر",
+                24: "Right Hip | الورك الأيمن",
+                25: "Left Knee | الركبة اليسرى",
+                26: "Right Knee | الركبة اليمنى",
+                27: "Left Ankle | الكاحل الأيسر",
+                28: "Right Ankle | الكاحل الأيمن"
+            }
             for start, end in connections:
                 p1 = points[start]
                 p2 = points[end]
