@@ -623,7 +623,8 @@ if page == "الرئيسية":
     args=("تحليل الفيديو",)
 ):
     pass
-    with col2:
+
+with col2:
         st.markdown("""
         <div style="
             background:linear-gradient(145deg,#102b43,#16445c);
