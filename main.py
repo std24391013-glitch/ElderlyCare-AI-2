@@ -300,6 +300,15 @@ class LiveCameraProcessor(VideoProcessorBase):
             color,
             2
         )
+        cv2.putText(
+            image,
+            f"Posture: {posture}",
+            (20, 40),
+            cv2.FONT_HERSHEY_SIMPLEX,
+            0.7,
+            color,
+            2
+        )
 
         cv2.putText(
             image,
