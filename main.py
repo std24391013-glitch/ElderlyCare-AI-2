@@ -861,25 +861,16 @@ elif page == "الكاميرا المباشرة":
     token = st.secrets["TG_TOKEN"]
     chat_id = st.secrets["CHAT_ID"]
 
-    webrtc_streamer(
-        key=f"elderlycare-camera-{facing_mode}",
-        mode=WebRtcMode.SENDRECV,
-        video_processor_factory=lambda: LiveCameraProcessor(
-            token,
-            chat_id
-        ),
-        media_stream_constraints={
-    "video": {
-        "facingMode": facing_mode,
-        "width": {"ideal": 1280},
-        "height": {"ideal": 720},
-        "frameRate": {"ideal": 30}
-    },
-    "audio": False
-},
-        
-        async_processing=True
-    )
+    st.markdown("### 🦴 الهيكل العظمي ثلاثي الأبعاد")
+
+with open("skeleton_viewer.html", "r", encoding="utf-8") as file:
+    skeleton_html = file.read()
+
+components.html(
+    skeleton_html,
+    height=600,
+    scrolling=False
+)
 
     
     # =====================================
