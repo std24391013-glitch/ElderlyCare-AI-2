@@ -568,44 +568,7 @@ with st.sidebar:
     st.caption("ElderlyCare AI © 2026")
 
 
-#10
-st.markdown("""
-<div style="
-    background: linear-gradient(135deg, #0b1728, #142d45);
-    border: 1px solid #263f55;
-    border-radius: 18px;
-    padding: 38px 25px;
-    margin-bottom: 28px;
-    text-align: center;
-">
-    <div style="
-        font-size: 38px;
-        margin-bottom: 12px;
-    ">🏥</div>
-
-    <h1 style="
-        color: #ffffff;
-        font-size: 42px;
-        font-weight: 800;
-        margin: 0;
-        letter-spacing: 1px;
-    ">ELDERLYCARE <span style="color:#35c9c9;">AI</span></h1>
-
-    <div style="
-        width: 55px;
-        height: 3px;
-        background: #35c9c9;
-        margin: 18px auto;
-        border-radius: 5px;
-    "></div>
-
-    <p style="
-        color: #c2d2df;
-        font-size: 17px;
-        margin: 0;
-    ">Smart Elderly Monitoring System</p>
-</div>
-""", unsafe_allow_html=True)
+#
 # =====================================
 # 11. Home Page
 # =====================================
