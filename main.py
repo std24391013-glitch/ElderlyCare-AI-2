@@ -575,52 +575,77 @@ with st.sidebar:
 
 if page == "الرئيسية":
 
-    st.markdown(
-        '<div class="section-title">لوحة المراقبة الرئيسية</div>',
-        unsafe_allow_html=True
-    )
+    st.markdown("""
+    <div style="
+        text-align:center;
+        padding:25px 10px 30px 10px;
+    ">
+        <h1 style="
+            color:#ffffff;
+            font-size:34px;
+            font-weight:800;
+            margin-bottom:8px;
+        ">Welcome to <span style="color:#35c9c9;">ElderlyCare AI</span></h1>
+        <p style="
+            color:#a9c7d8;
+            font-size:16px;
+        ">Choose your monitoring method</p>
+    </div>
+    """, unsafe_allow_html=True)
 
-    col1, col2, col3 = st.columns(3)
+    col1, col2 = st.columns(2, gap="large")
 
-    cards = [
-        ("🟢", "حالة النظام", "جاهز للمراقبة", "SYSTEM READY"),
-        ("🧠", "تقنية الذكاء الاصطناعي", "MediaPipe AI", "BODY POSE DETECTION"),
-        ("🔔", "نظام التنبيهات", "Telegram", "ALERT NOTIFICATION")
-    ]
+    with col1:
+        st.markdown("""
+        <div style="
+            background:linear-gradient(145deg,#102b43,#16445c);
+            border:1px solid #28718a;
+            border-radius:20px;
+            padding:30px 20px;
+            text-align:center;
+            min-height:220px;
+        ">
+            <div style="font-size:48px;">🎥</div>
+            <h2 style="color:white;">Upload Video</h2>
+            <p style="color:#b7cfdd;">
+                Analyze a recorded video
+            </p>
+        </div>
+        """, unsafe_allow_html=True)
 
-    for col, card in zip([col1, col2, col3], cards):
-        with col:
-            st.markdown(f"""
-            <div style="
-                background: linear-gradient(145deg, #10243a, #142f46);
-                border: 1px solid #24516a;
-                border-radius: 16px;
-                padding: 25px 15px;
-                min-height: 165px;
-                text-align: center;
-                box-shadow: 0 5px 18px #00000030;
-            ">
-                <div style="font-size: 30px; margin-bottom: 12px;">
-                    {card[0]}
-                </div>
-                <div style="
-                    color: #a9c7d8;
-                    font-size: 14px;
-                    margin-bottom: 12px;
-                ">{card[1]}</div>
-                <div style="
-                    color: #ffffff;
-                    font-size: 21px;
-                    font-weight: 700;
-                    margin-bottom: 10px;
-                ">{card[2]}</div>
-                <div style="
-                    color: #35c9c9;
-                    font-size: 10px;
-                    letter-spacing: 1px;
-                ">{card[3]}</div>
-            </div>
-            """, unsafe_allow_html=True)
+        if st.button(
+            "Choose Video",
+            key="home_video",
+            use_container_width=True
+        ):
+            st.session_state["selected_page"] = "تحليل الفيديو"
+            st.rerun()
+
+    with col2:
+        st.markdown("""
+        <div style="
+            background:linear-gradient(145deg,#102b43,#16445c);
+            border:1px solid #28718a;
+            border-radius:20px;
+            padding:30px 20px;
+            text-align:center;
+            min-height:220px;
+        ">
+            <div style="font-size:48px;">📷</div>
+            <h2 style="color:white;">Live Camera</h2>
+            <p style="color:#b7cfdd;">
+                Start live posture monitoring
+            </p>
+        </div>
+        """, unsafe_allow_html=True)
+
+        if st.button(
+            "Open Camera",
+            key="home_camera",
+            use_container_width=True
+        ):
+            st.session_state["selected_page"] = "الكاميرا المباشرة"
+            st.rerun()
 # =====================================
 # 12. Video Analysis Page
 # =====================================
