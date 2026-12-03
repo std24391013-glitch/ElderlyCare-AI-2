@@ -270,9 +270,20 @@ class LiveCameraProcessor(VideoProcessorBase):
                     y2 = int(p2.y * height)
 
                     cv2.line(
-                        image, (x1, y1), (x2, y2),
-                        color, 3
-                    )
+    image,
+    (x1, y1),
+    (x2, y2),
+    (25, 25, 25),
+    11
+)
+
+cv2.line(
+    image,
+    (x1, y1),
+    (x2, y2),
+    color,
+    6
+)
 
             for point_index, point in enumerate(points):
                 if point.visibility >= 0.5:
