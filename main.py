@@ -8,6 +8,7 @@ import mediapipe as mp
 import streamlit as st
 import requests
 import av
+import plotly.graph_objects as go
 
 from streamlit_webrtc import webrtc_streamer, WebRtcMode, VideoProcessorBase
 
