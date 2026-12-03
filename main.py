@@ -243,22 +243,25 @@ class LiveCameraProcessor(VideoProcessorBase):
                 (28, 30), (30, 32)
             ]
 
+            
             height, width = image.shape[:2]
+
             bone_labels = {
-                0: "Head | الرأس",
-                11: "Left Shoulder | الكتف الأيسر",
-                12: "Right Shoulder | الكتف الأيمن",
-                13: "Left Elbow | المرفق الأيسر",
-                14: "Right Elbow | المرفق الأيمن",
-                15: "Left Wrist | الرسغ الأيسر",
-                16: "Right Wrist | الرسغ الأيمن",
-                23: "Left Hip | الورك الأيسر",
-                24: "Right Hip | الورك الأيمن",
-                25: "Left Knee | الركبة اليسرى",
-                26: "Right Knee | الركبة اليمنى",
-                27: "Left Ankle | الكاحل الأيسر",
-                28: "Right Ankle | الكاحل الأيمن"
+                0: "الرأس",
+                11: "الكتف الأيسر",
+                12: "الكتف الأيمن",
+                13: "المرفق الأيسر",
+                14: "المرفق الأيمن",
+                15: "الرسغ الأيسر",
+                16: "الرسغ الأيمن",
+                23: "الورك الأيسر",
+                24: "الورك الأيمن",
+                25: "الركبة اليسرى",
+                26: "الركبة اليمنى",
+                27: "الكاحل الأيسر",
+                28: "الكاحل الأيمن"
             }
+
             for start, end in connections:
                 p1 = points[start]
                 p2 = points[end]
@@ -270,20 +273,14 @@ class LiveCameraProcessor(VideoProcessorBase):
                     y2 = int(p2.y * height)
 
                     cv2.line(
-    image,
-    (x1, y1),
-    (x2, y2),
-    (25, 25, 25),
-    11
-)
+                        image, (x1, y1), (x2, y2),
+                        (25, 25, 25), 11
+                    )
 
-cv2.line(
-    image,
-    (x1, y1),
-    (x2, y2),
-    color,
-    6
-)
+                    cv2.line(
+                        image, (x1, y1), (x2, y2),
+                        color, 6
+                    )
 
             for point_index, point in enumerate(points):
                 if point.visibility >= 0.5:
@@ -296,21 +293,13 @@ cv2.line(
                         cv2.putText(
                             image,
                             bone_labels[point_index],
-                            (x + 8, y - 8),
+                            (x + 10, y - 10),
                             cv2.FONT_HERSHEY_SIMPLEX,
                             0.35,
                             color,
                             1
                         )
-        cv2.putText(
-            image,
-            f"Posture: {posture}",
-            (20, 40),
-            cv2.FONT_HERSHEY_SIMPLEX,
-            0.7,
-            color,
-            2
-        )
+
         cv2.putText(
             image,
             f"Posture: {posture}",
