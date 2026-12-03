@@ -290,7 +290,34 @@ class LiveCameraProcessor(VideoProcessorBase):
             format="bgr24"
         )
 
-    
+# =====================================
+# 4. Alert Manager
+# =====================================
+
+class AlertManager:
+
+    def __init__(self, send_alert_function):
+        self.send_alert_function = send_alert_function
+        self.alert_sent = False
+
+    def process_status(self, status):
+
+        if status == "Check Required":
+
+            if not self.alert_sent:
+                try:
+                    self.send_alert_function(
+                        "تنبيه من ElderlyCare AI\n"
+                        "تم رصد وضعية أفقية مستمرة.\n"
+                        "يرجى التحقق من حالة الشخص."
+                    )
+                    self.alert_sent = True
+
+                except requests.RequestException:
+                    pass
+
+        else:
+            self.alert_sent = False    
 # =====================================
 # 5. Video Analyzer
 # =====================================
