@@ -884,8 +884,8 @@ elif page == "الكاميرا المباشرة":
         skeleton_html = file.read()
 
     components.html(
-    "<h1 style='color:white;background:#123b58;padding:30px;'>اختبار عرض الهيكل يعمل</h1>",
-    height=200,
+    skeleton_html,
+    height=600,
     scrolling=False
     )
     
