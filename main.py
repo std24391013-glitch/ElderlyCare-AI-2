@@ -592,32 +592,45 @@ if page == "الرئيسية":
 
     col1, col2, col3 = st.columns(3)
 
-    with col1:
-        st.markdown("""
-        <div class="stat-card">
-            <div class="stat-title">🟢 حالة النظام</div>
-            <div class="stat-value">جاهز للمراقبة</div>
-            <p style="color:#8db5c9;">System Ready</p>
-        </div>
-        """, unsafe_allow_html=True)
+    cards = [
+        ("🟢", "حالة النظام", "جاهز للمراقبة", "SYSTEM READY"),
+        ("🧠", "تقنية الذكاء الاصطناعي", "MediaPipe AI", "BODY POSE DETECTION"),
+        ("🔔", "نظام التنبيهات", "Telegram", "ALERT NOTIFICATION")
+    ]
 
-    with col2:
-        st.markdown("""
-        <div class="stat-card">
-            <div class="stat-title">🧠 تقنية الذكاء الاصطناعي</div>
-            <div class="stat-value">MediaPipe AI</div>
-            <p style="color:#8db5c9;">Body Pose Detection</p>
-        </div>
-        """, unsafe_allow_html=True)
-
-    with col3:
-        st.markdown("""
-        <div class="stat-card">
-            <div class="stat-title">🔔 نظام التنبيهات</div>
-            <div class="stat-value">Telegram</div>
-            <p style="color:#8db5c9;">Alert Notification</p>
-        </div>
-        """, unsafe_allow_html=True)
+    for col, card in zip([col1, col2, col3], cards):
+        with col:
+            st.markdown(f"""
+            <div style="
+                background: linear-gradient(145deg, #10243a, #142f46);
+                border: 1px solid #24516a;
+                border-radius: 16px;
+                padding: 25px 15px;
+                min-height: 165px;
+                text-align: center;
+                box-shadow: 0 5px 18px #00000030;
+            ">
+                <div style="font-size: 30px; margin-bottom: 12px;">
+                    {card[0]}
+                </div>
+                <div style="
+                    color: #a9c7d8;
+                    font-size: 14px;
+                    margin-bottom: 12px;
+                ">{card[1]}</div>
+                <div style="
+                    color: #ffffff;
+                    font-size: 21px;
+                    font-weight: 700;
+                    margin-bottom: 10px;
+                ">{card[2]}</div>
+                <div style="
+                    color: #35c9c9;
+                    font-size: 10px;
+                    letter-spacing: 1px;
+                ">{card[3]}</div>
+            </div>
+            """, unsafe_allow_html=True)
 # =====================================
 # 12. Video Analysis Page
 # =====================================
