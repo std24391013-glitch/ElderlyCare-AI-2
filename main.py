@@ -544,68 +544,41 @@ with st.sidebar:
 
 st.markdown("""
 <div style="
-    background: linear-gradient(120deg, #071b32, #103e59);
-    border: 1px solid #167e99;
-    border-radius: 24px;
-    padding: 45px 30px;
+    background: linear-gradient(135deg, #0b1728, #142d45);
+    border: 1px solid #263f55;
+    border-radius: 18px;
+    padding: 38px 25px;
+    margin-bottom: 28px;
     text-align: center;
-    box-shadow: 0 12px 35px #00000055;
-    margin-bottom: 30px;
 ">
     <div style="
-        color: #38dce8;
-        font-size: 13px;
-        font-weight: 700;
-        letter-spacing: 4px;
-        margin-bottom: 18px;
-    ">
-        INTELLIGENT HEALTHCARE TECHNOLOGY
-    </div>
+        font-size: 38px;
+        margin-bottom: 12px;
+    ">🏥</div>
 
     <h1 style="
         color: #ffffff;
-        font-size: 48px;
+        font-size: 42px;
         font-weight: 800;
         margin: 0;
-    ">
-        ELDERLYCARE <span style="color:#35dce8;">AI</span>
-    </h1>
+        letter-spacing: 1px;
+    ">ELDERLYCARE <span style="color:#35c9c9;">AI</span></h1>
 
     <div style="
-        width: 75px;
-        height: 4px;
-        background: #35dce8;
-        margin: 22px auto;
-        border-radius: 10px;
+        width: 55px;
+        height: 3px;
+        background: #35c9c9;
+        margin: 18px auto;
+        border-radius: 5px;
     "></div>
 
-    <h3 style="
-        color: #d5edf5;
-        font-size: 21px;
-        font-weight: 500;
-    ">
-        Smart Elderly Monitoring System
-    </h3>
-
     <p style="
-        color: #a9c7d8;
-        font-size: 16px;
-        margin-top: 15px;
-    ">
-        AI-Based Body Posture Analysis & Monitoring
-    </p>
-
-    <div style="
-        color: #42dce1;
-        font-size: 16px;
-        font-weight: 700;
-        margin-top: 25px;
-    ">
-        TECHNOLOGY FOR SAFER LIVING
-    </div>
+        color: #c2d2df;
+        font-size: 17px;
+        margin: 0;
+    ">Smart Elderly Monitoring System</p>
 </div>
 """, unsafe_allow_html=True)
-
 # =====================================
 # 11. Home Page
 # =====================================
