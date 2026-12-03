@@ -541,52 +541,70 @@ with st.sidebar:
     st.caption("ElderlyCare AI © 2026")
 
 
-# =====================================
-# 10. Main Header
-# =====================================
 
 st.markdown("""
-<div class="hero" style="
-    min-height: 260px;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
+<div style="
+    background: linear-gradient(120deg, #071b32, #103e59);
+    border: 1px solid #167e99;
+    border-radius: 24px;
+    padding: 45px 30px;
     text-align: center;
+    box-shadow: 0 12px 35px #00000055;
+    margin-bottom: 30px;
 ">
     <div style="
-        color: #35e5ed;
-        font-size: 15px;
+        color: #38dce8;
+        font-size: 13px;
         font-weight: 700;
-        letter-spacing: 3px;
+        letter-spacing: 4px;
+        margin-bottom: 18px;
     ">
-        AI HEALTH MONITORING
+        INTELLIGENT HEALTHCARE TECHNOLOGY
     </div>
 
     <h1 style="
-        font-size: 46px;
-        margin: 12px 0;
+        color: #ffffff;
+        font-size: 48px;
+        font-weight: 800;
+        margin: 0;
     ">
-        ElderlyCare <span style="color:#20d9df;">AI</span>
+        ELDERLYCARE <span style="color:#35dce8;">AI</span>
     </h1>
 
-    <h3 style="color:#d9f7ff;">
-        Intelligent Elderly Monitoring System
+    <div style="
+        width: 75px;
+        height: 4px;
+        background: #35dce8;
+        margin: 22px auto;
+        border-radius: 10px;
+    "></div>
+
+    <h3 style="
+        color: #d5edf5;
+        font-size: 21px;
+        font-weight: 500;
+    ">
+        Smart Elderly Monitoring System
     </h3>
 
-    <p style="font-size:19px;">
-        نظام ذكي لمراقبة وضعية الجسم وتحليل الحركة
+    <p style="
+        color: #a9c7d8;
+        font-size: 16px;
+        margin-top: 15px;
+    ">
+        AI-Based Body Posture Analysis & Monitoring
     </p>
 
-    <p style="
-        color:#55e8dc;
-        font-size:18px;
-        font-weight:700;
+    <div style="
+        color: #42dce1;
+        font-size: 16px;
+        font-weight: 700;
+        margin-top: 25px;
     ">
-        معاً .. لسلامة كبار السن
-    </p>
+        TECHNOLOGY FOR SAFER LIVING
+    </div>
 </div>
 """, unsafe_allow_html=True)
-
 
 # =====================================
 # 11. Home Page
