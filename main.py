@@ -571,6 +571,7 @@ with st.sidebar:
 def set_page(page_name):
     st.session_state.page_choice = page_name
 #
+
 # =====================================
 # 11. Home Page
 # =====================================
@@ -587,17 +588,21 @@ if page == "الرئيسية":
             font-size:34px;
             font-weight:800;
             margin-bottom:8px;
-        ">Welcome to <span style="color:#35c9c9;">ElderlyCare AI</span></h1>
-        <p style="
-            color:#a9c7d8;
-            font-size:16px;
-        ">Choose your monitoring method</p>
+        ">
+            Welcome to
+            <span style="color:#35c9c9;">ElderlyCare AI</span>
+        </h1>
+        <p style="color:#a9c7d8;font-size:16px;">
+            Choose your monitoring method
+        </p>
     </div>
     """, unsafe_allow_html=True)
 
     col1, col2 = st.columns(2, gap="large")
 
+    # Upload Video Card
     with col1:
+
         st.markdown("""
         <div style="
             background:linear-gradient(145deg,#102b43,#16445c);
@@ -615,16 +620,17 @@ if page == "الرئيسية":
         </div>
         """, unsafe_allow_html=True)
 
-        if st.button(
-    "Choose Video",
-    key="home_video",
-    use_container_width=True,
-    on_click=set_page,
-    args=("تحليل الفيديو",)
-):
-    pass
+        st.button(
+            "Choose Video",
+            key="home_video",
+            use_container_width=True,
+            on_click=set_page,
+            args=("تحليل الفيديو",)
+        )
 
-with col2:
+    # Live Camera Card
+    with col2:
+
         st.markdown("""
         <div style="
             background:linear-gradient(145deg,#102b43,#16445c);
@@ -642,14 +648,14 @@ with col2:
         </div>
         """, unsafe_allow_html=True)
 
-        if st.button(
+        st.button(
             "Open Camera",
             key="home_camera",
             use_container_width=True,
             on_click=set_page,
             args=("الكاميرا المباشرة",)
-        ):
-            pass
+        )
+
 # =====================================
 # 12. Video Analysis Page
 # =====================================
