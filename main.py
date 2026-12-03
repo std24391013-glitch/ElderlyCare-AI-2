@@ -541,7 +541,7 @@ with st.sidebar:
     st.caption("ElderlyCare AI © 2026")
 
 
-
+#10
 st.markdown("""
 <div style="
     background: linear-gradient(135deg, #0b1728, #142d45);
