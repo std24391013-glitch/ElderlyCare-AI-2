@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>3D Skeleton Viewer</title>
+<title>ElderlyCare AI - 3D Skeleton</title>
 
 <style>
 html, body {
@@ -14,10 +14,12 @@ html, body {
     overflow: hidden;
     background: #101820;
 }
+
 #viewer {
     width: 100%;
     height: 100%;
 }
+
 #message {
     position: absolute;
     top: 10px;
@@ -27,67 +29,80 @@ html, body {
     background: #263746;
     padding: 10px;
     border-radius: 8px;
+    font-family: Arial, sans-serif;
 }
 </style>
-</head>
 
+</head>
 <body>
+
 <div id="message">Loading 3D Skeleton...</div>
 <div id="viewer"></div>
 
-<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/examples/js/loaders/GLTFLoader.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/examples/js/controls/OrbitControls.js"></script>
+<script type="module">
 
-<script>
+import * as THREE from
+"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js";
+
+import { GLTFLoader } from
+"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/loaders/GLTFLoader.js";
+
+const viewer = document.getElementById("viewer");
 const message = document.getElementById("message");
 
-if (!window.THREE) {
-    message.textContent = "Three.js failed to load";
-} else if (!THREE.GLTFLoader) {
-    message.textContent = "GLTFLoader failed to load";
-} else {
+try {
+
     const scene = new THREE.Scene();
     scene.background = new THREE.Color(0x101820);
 
     const camera = new THREE.PerspectiveCamera(
         45,
-        window.innerWidth / window.innerHeight,
+        viewer.clientWidth / viewer.clientHeight,
         0.1,
         100
     );
 
-    camera.position.set(0, 0.5, 4);
+    camera.position.set(0, 0, 4);
+    camera.lookAt(0, 0, 0);
 
     const renderer = new THREE.WebGLRenderer({
         antialias: true
     });
 
     renderer.setSize(
-        window.innerWidth,
-        window.innerHeight
+        viewer.clientWidth,
+        viewer.clientHeight
     );
 
-    renderer.setPixelRatio(window.devicePixelRatio);
-
-    document.getElementById("viewer").appendChild(
-        renderer.domElement
+    renderer.setPixelRatio(
+        Math.min(window.devicePixelRatio, 2)
     );
+
+    viewer.appendChild(renderer.domElement);
 
     scene.add(
-        new THREE.HemisphereLight(0xffffff, 0x444444, 2)
+        new THREE.HemisphereLight(
+            0xffffff,
+            0x444444,
+            2
+        )
     );
 
-    const light = new THREE.DirectionalLight(0xffffff, 2);
+    const light = new THREE.DirectionalLight(
+        0xffffff,
+        2
+    );
+
     light.position.set(3, 5, 4);
     scene.add(light);
 
-    const loader = new THREE.GLTFLoader();
+    const loader = new GLTFLoader();
 
     loader.load(
         "https://raw.githubusercontent.com/std24391013-glitch/ElderlyCare-AI-2/main/lod0.glb",
 
         function(gltf) {
+
             const model = gltf.scene;
 
             scene.add(model);
@@ -98,22 +113,34 @@ if (!window.THREE) {
 
             model.position.sub(center);
 
-            const scale = 2.5 / Math.max(
+            const maxSize = Math.max(
                 size.x,
                 size.y,
                 size.z
             );
 
-            model.scale.setScalar(scale);
+            model.scale.setScalar(2.5 / maxSize);
+
+            camera.position.set(0, 0, 4);
+            camera.lookAt(0, 0, 0);
 
             message.textContent = "3D Skeleton Loaded";
+
         },
 
-        undefined,
+        function(progress) {
+            if (progress.total > 0) {
+                message.textContent =
+                    "Loading: " +
+                    Math.round(progress.loaded / progress.total * 100) +
+                    "%";
+            }
+        },
 
         function(error) {
             console.error(error);
-            message.textContent = "Could not load skeleton model";
+            message.textContent =
+                "Could not load skeleton model";
         }
     );
 
@@ -125,15 +152,24 @@ if (!window.THREE) {
     animate();
 
     window.addEventListener("resize", function() {
-        camera.aspect = window.innerWidth / window.innerHeight;
+
+        const width = viewer.clientWidth;
+        const height = viewer.clientHeight;
+
+        camera.aspect = width / height;
         camera.updateProjectionMatrix();
 
-        renderer.setSize(
-            window.innerWidth,
-            window.innerHeight
-        );
+        renderer.setSize(width, height);
     });
+
+} catch (error) {
+
+    console.error(error);
+    message.textContent = "Viewer Error: " + error.message;
+
 }
+
 </script>
+
 </body>
 </html>
