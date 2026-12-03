@@ -540,7 +540,8 @@ def send_alert(message):
 # =====================================
 # 9. Sidebar
 # =====================================
-
+if "page_choice" not in st.session_state:
+    st.session_state.page_choice = "الرئيسية"
 with st.sidebar:
 
     st.markdown("## 🏥 ElderlyCare AI")
