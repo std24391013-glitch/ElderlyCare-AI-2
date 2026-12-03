@@ -1,1 +1,152 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ElderlyCare 3D Skeleton</title>
+
+    <style>
+        body {
+            margin: 0;
+            background: #101820;
+            overflow: hidden;
+            font-family: Arial, sans-serif;
+        }
+
+        #viewer {
+            width: 100vw;
+            height: 100vh;
+        }
+
+        #message {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            color: white;
+            background: #263746;
+            padding: 12px;
+            border-radius: 8px;
+            z-index: 2;
+        }
+    </style>
+
+    <script type="importmap">
+    {
+        "imports": {
+            "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+            "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+        }
+    }
+    </script>
+</head>
+
+<body>
+    <div id="message">Loading 3D Skeleton...</div>
+    <div id="viewer"></div>
+
+    <script type="module">
+        import * as THREE from "three";
+        import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
+        import { OrbitControls } from "three/addons/controls/OrbitControls.js";
+
+        const scene = new THREE.Scene();
+        scene.background = new THREE.Color(0x101820);
+
+        const camera = new THREE.PerspectiveCamera(
+            45,
+            window.innerWidth / window.innerHeight,
+            0.1,
+            100
+        );
+
+        camera.position.set(0, 1, 4);
+
+        const renderer = new THREE.WebGLRenderer({
+            antialias: true
+        });
+
+        renderer.setSize(window.innerWidth, window.innerHeight);
+        renderer.setPixelRatio(window.devicePixelRatio);
+        document.getElementById("viewer").appendChild(renderer.domElement);
+
+        const controls = new OrbitControls(camera, renderer.domElement);
+        controls.target.set(0, 1, 0);
+        controls.update();
+
+        scene.add(new THREE.HemisphereLight(0xffffff, 0x444444, 2));
+
+        const light = new THREE.DirectionalLight(0xffffff, 2);
+        light.position.set(3, 5, 4);
+        scene.add(light);
+
+        const loader = new GLTFLoader();
+        const clock = new THREE.Clock();
+
+        let mixer = null;
+
+        loader.load(
+            "https://raw.githubusercontent.com/std24391013-glitch/ElderlyCare-AI-2/main/lod0.glb",
+
+            function (gltf) {
+                const model = gltf.scene;
+
+                scene.add(model);
+
+                const box = new THREE.Box3().setFromObject(model);
+                const center = box.getCenter(new THREE.Vector3());
+                const size = box.getSize(new THREE.Vector3());
+
+                model.position.sub(center);
+
+                const maxDimension = Math.max(size.x, size.y, size.z);
+                const scale = 2.5 / maxDimension;
+                model.scale.setScalar(scale);
+
+                camera.position.set(0, 0.5, 4);
+                controls.target.set(0, 0, 0);
+                controls.update();
+
+                if (gltf.animations.length > 0) {
+                    mixer = new THREE.AnimationMixer(model);
+                    const action = mixer.clipAction(gltf.animations[0]);
+                    action.play();
+                }
+
+                document.getElementById("message").textContent =
+                    "3D Skeleton Loaded";
+            },
+
+            undefined,
+
+            function (error) {
+                console.error(error);
+                document.getElementById("message").textContent =
+                    "Could not load skeleton model";
+            }
+        );
+
+        function animate() {
+            requestAnimationFrame(animate);
+
+            const delta = clock.getDelta();
+
+            if (mixer) {
+                mixer.update(delta);
+            }
+
+            controls.update();
+            renderer.render(scene, camera);
+        }
+
+        animate();
+
+        window.addEventListener("resize", () => {
+            camera.aspect = window.innerWidth / window.innerHeight;
+            camera.updateProjectionMatrix();
+            renderer.setSize(window.innerWidth, window.innerHeight);
+        });
+    </script>
+</body>
+</html>
+
