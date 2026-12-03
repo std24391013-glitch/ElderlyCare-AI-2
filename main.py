@@ -557,9 +557,9 @@ with st.sidebar:
         "تحليل الفيديو",
         "الكاميرا المباشرة",
         "حول النظام"
-    ]
+    ],
+    key="page_choice"
     )
-
     st.divider()
 
     st.markdown("### حالة النظام")
