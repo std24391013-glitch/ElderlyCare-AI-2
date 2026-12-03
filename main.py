@@ -863,15 +863,14 @@ elif page == "الكاميرا المباشرة":
 
     st.markdown("### 🦴 الهيكل العظمي ثلاثي الأبعاد")
 
-with open("skeleton_viewer.html", "r", encoding="utf-8") as file:
-    skeleton_html = file.read()
+    with open("skeleton_viewer.html", "r", encoding="utf-8") as file:
+        skeleton_html = file.read()
 
-components.html(
-    skeleton_html,
-    height=600,
-    scrolling=False
-)
-
+    components.html(
+        skeleton_html,
+        height=600,
+        scrolling=False
+    )
     
     # =====================================
 # 13. About Page
