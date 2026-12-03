@@ -274,7 +274,7 @@ class LiveCameraProcessor(VideoProcessorBase):
                         color, 3
                     )
 
-              for point_index, point in enumerate(points):
+            for point_index, point in enumerate(points):
                 if point.visibility >= 0.5:
                     x = int(point.x * width)
                     y = int(point.y * height)
