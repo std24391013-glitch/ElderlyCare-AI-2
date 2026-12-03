@@ -274,12 +274,23 @@ class LiveCameraProcessor(VideoProcessorBase):
                         color, 3
                     )
 
-            for point in points:
+                        for point_index, point in enumerate(points):
                 if point.visibility >= 0.5:
                     x = int(point.x * width)
                     y = int(point.y * height)
+
                     cv2.circle(image, (x, y), 5, color, -1)
 
+                    if point_index in bone_labels:
+                        cv2.putText(
+                            image,
+                            bone_labels[point_index],
+                            (x + 8, y - 8),
+                            cv2.FONT_HERSHEY_SIMPLEX,
+                            0.35,
+                            color,
+                            1
+                        )
         cv2.putText(
             image,
             f"Posture: {posture}",
