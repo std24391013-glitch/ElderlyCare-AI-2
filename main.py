@@ -616,12 +616,13 @@ if page == "الرئيسية":
         """, unsafe_allow_html=True)
 
         if st.button(
-            "Choose Video",
-            key="home_video",
-            use_container_width=True
-        ):
-            st.session_state["selected_page"] = "تحليل الفيديو"
-            st.rerun()
+    "Choose Video",
+    key="home_video",
+    use_container_width=True,
+    on_click=set_page,
+    args=("تحليل الفيديو",)
+):
+    pass
 
     with col2:
         st.markdown("""
