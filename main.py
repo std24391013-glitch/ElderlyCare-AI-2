@@ -568,7 +568,8 @@ with st.sidebar:
 
     st.caption("ElderlyCare AI © 2026")
 
-
+def set_page(page_name):
+    st.session_state.page_choice = page_name
 #
 # =====================================
 # 11. Home Page
