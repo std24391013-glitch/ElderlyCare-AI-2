@@ -164,6 +164,7 @@ class FallDetector:
 # Live Camera Processor
 # =====================================
 
+
 class LiveCameraProcessor(VideoProcessorBase):
 
     def __init__(self, token, chat_id):
@@ -201,14 +202,93 @@ class LiveCameraProcessor(VideoProcessorBase):
 
         except requests.RequestException:
             return False
-     def recv(self, frame):
-         image = frame.to_ndarray(format="bgr24")
-    landmarks = self.pose_detector.detect_pose(image)
-    posture = self.movement_analyzer.analyze(landmarks)
-    status = self.fall_detector.detect(posture)
 
-    self.latest_posture = posture
-    self.latest_status = status
+    def recv(self, frame):
+        image = frame.to_ndarray(format="bgr24")
+
+        landmarks = self.pose_detector.detect_pose(image)
+        posture = self.movement_analyzer.analyze(landmarks)
+        status = self.fall_detector.detect(posture)
+
+        self.latest_posture = posture
+        self.latest_status = status
+
+        if status == "Check Required":
+            if not self.alert_sent:
+                if self.send_telegram_alert():
+                    self.alert_sent = True
+        else:
+            self.alert_sent = False
+
+        if status == "Check Required":
+            color = (0, 0, 255)
+        elif status == "Insufficient Data":
+            color = (0, 255, 255)
+        else:
+            color = (0, 255, 0)
+
+        if landmarks is not None:
+            points = landmarks.landmark
+
+            connections = [
+                (11, 12),
+                (11, 13), (13, 15),
+                (12, 14), (14, 16),
+                (11, 23), (12, 24),
+                (23, 24),
+                (23, 25), (25, 27),
+                (24, 26), (26, 28),
+                (27, 29), (29, 31),
+                (28, 30), (30, 32)
+            ]
+
+            height, width = image.shape[:2]
+
+            for start, end in connections:
+                p1 = points[start]
+                p2 = points[end]
+
+                if p1.visibility >= 0.5 and p2.visibility >= 0.5:
+                    x1 = int(p1.x * width)
+                    y1 = int(p1.y * height)
+                    x2 = int(p2.x * width)
+                    y2 = int(p2.y * height)
+
+                    cv2.line(
+                        image, (x1, y1), (x2, y2),
+                        color, 3
+                    )
+
+            for point in points:
+                if point.visibility >= 0.5:
+                    x = int(point.x * width)
+                    y = int(point.y * height)
+                    cv2.circle(image, (x, y), 5, color, -1)
+
+        cv2.putText(
+            image,
+            f"Posture: {posture}",
+            (20, 40),
+            cv2.FONT_HERSHEY_SIMPLEX,
+            0.7,
+            color,
+            2
+        )
+
+        cv2.putText(
+            image,
+            f"Status: {status}",
+            (20, 80),
+            cv2.FONT_HERSHEY_SIMPLEX,
+            0.7,
+            color,
+            2
+        )
+
+        return av.VideoFrame.from_ndarray(
+            image,
+            format="bgr24"
+        )
 
     # تحديد لون الهيكل حسب الحالة
     if status == "Check Required":
