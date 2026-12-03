@@ -643,12 +643,13 @@ if page == "الرئيسية":
         """, unsafe_allow_html=True)
 
         if st.button(
-            "Open Camera",
-            key="home_camera",
-            use_container_width=True
-        ):
-            st.session_state["selected_page"] = "الكاميرا المباشرة"
-            st.rerun()
+    "Open Camera",
+    key="home_camera",
+    use_container_width=True,
+    on_click=set_page,
+    args=("الكاميرا المباشرة",)
+):
+    pass
 # =====================================
 # 12. Video Analysis Page
 # =====================================
