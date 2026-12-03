@@ -623,7 +623,6 @@ if page == "الرئيسية":
     args=("تحليل الفيديو",)
 ):
     pass
-
     with col2:
         st.markdown("""
         <div style="
