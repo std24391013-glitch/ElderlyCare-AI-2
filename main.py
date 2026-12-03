@@ -656,7 +656,21 @@ if page == "الرئيسية":
             on_click=set_page,
             args=("الكاميرا المباشرة",)
         )
+fig = go.Figure(data=[
+    go.Scatter3d(
+        x=[0, 1, 2],
+        y=[0, 1, 0],
+        z=[0, 1, 2],
+        mode="lines+markers"
+    )
+])
 
+fig.update_layout(
+    title="3D Test",
+    height=400
+)
+
+st.plotly_chart(fig, use_container_width=True)
 # =====================================
 # 12. Video Analysis Page
 # =====================================
