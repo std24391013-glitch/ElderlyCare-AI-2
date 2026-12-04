@@ -905,13 +905,20 @@ elif page == "الكاميرا المباشرة":
         },
         async_processing=True
     )
-    if ctx.video_processor:
+    @st.fragment(run_every="1s")
+    def show_camera_status():
+        if ctx.video_processor is None:
+            st.info("بانتظار تشغيل الكاميرا...")
+            return
+
         current_status = ctx.video_processor.latest_status
 
         if current_status == "Check Required":
             st.error("⚠️ تنبيه: الحالة تحتاج إلى تحقق بشري")
         else:
             st.info(f"حالة النظام: {current_status}")
+
+    show_camera_status()
 # =====================================
 # 14. About Page
 # =====================================
