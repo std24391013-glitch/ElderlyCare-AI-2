@@ -906,7 +906,7 @@ elif page == "الكاميرا المباشرة":
         async_processing=True
     )
 
-    @st.fragment(run_every="1s")
+        @st.fragment(run_every="1s")
     def show_camera_status():
         if ctx.video_processor is None:
             st.info("بانتظار تشغيل الكاميرا...")
@@ -919,102 +919,7 @@ elif page == "الكاميرا المباشرة":
         else:
             st.info(f"حالة النظام: {current_status}")
 
-        if "alarm_muted" not in st.session_state:
-            st.session_state.alarm_muted = False
-
-        alert_active = "true" if current_status == "Check Required" else "false"
-
-        st.html(f"""
-        <div style="display:flex;gap:10px;flex-wrap:wrap;">
-            <button id="enable_alarm"
-                style="padding:12px;border:0;border-radius:8px;background:#16803c;color:white;">
-                🔊 تفعيل الصوت
-            </button>
-            <button id="stop_alarm"
-                style="padding:12px;border:0;border-radius:8px;background:#b42318;color:white;">
-                🔇 إيقاف الصوت
-            </button>
-        </div>
-
-        <script>
-        (() => {{
-            const active = {alert_active};
-            const w = window;
-
-            if (!w.elderAlarm) {{
-                w.elderAlarm = {{
-                    enabled: false,
-                    muted: false,
-                    context: null,
-                    oscillator: null,
-                    gain: null,
-                    timer: null
-                }};
-            }}
-
-            const a = w.elderAlarm;
-
-            function stopTone() {{
-                if (a.gain && a.context) {{
-                    a.gain.gain.setValueAtTime(0, a.context.currentTime);
-                }}
-            }}
-
-            function startTone() {{
-                if (!a.enabled || a.muted || !active) {{
-                    stopTone();
-                    return;
-                }}
-
-                if (!a.context) {{
-                    a.context = new AudioContext();
-                    a.oscillator = a.context.createOscillator();
-                    a.gain = a.context.createGain();
-                    a.oscillator.frequency.value = 880;
-                    a.gain.gain.value = 0;
-                    a.oscillator.connect(a.gain);
-                    a.gain.connect(a.context.destination);
-                    a.oscillator.start();
-                }}
-
-                a.context.resume();
-                if (a.timer) clearInterval(a.timer);
-
-                let on = false;
-                a.timer = setInterval(() => {{
-                    on = !on;
-                    a.gain.gain.setTargetAtTime(
-                        on ? 0.08 : 0,
-                        a.context.currentTime,
-                        0.02
-                    );
-                }}, 350);
-            }}
-
-            document.getElementById("enable_alarm").onclick = () => {{
-                a.enabled = true;
-                a.muted = false;
-                startTone();
-            }};
-
-            document.getElementById("stop_alarm").onclick = () => {{
-                a.muted = true;
-                if (a.timer) clearInterval(a.timer);
-                a.timer = null;
-                stopTone();
-            }};
-
-            if (active) {{
-                startTone();
-            }} else {{
-                if (a.timer) clearInterval(a.timer);
-                a.timer = null;
-                stopTone();
-            }}
-        }})();
-        </script>
-        """, unsafe_allow_javascript=True)
-        show_camera_status()
+    show_camera_status()
 
 # =====================================
 # 14. About Page
