@@ -226,7 +226,10 @@ class LiveCameraProcessor(VideoProcessorBase):
 
         except (requests.RequestException, RuntimeError):
             return False
-
+    def on_ended(self):
+        if self.pose_detector is not None:
+            self.pose_detector.close()
+            self.pose_detector = None
     def recv(self, frame):
 
         image = frame.to_ndarray(format="bgr24")
