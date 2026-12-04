@@ -810,7 +810,12 @@ elif page == "الكاميرا المباشرة":
 
     token = st.secrets["TG_TOKEN"]
     chat_id = st.secrets["CHAT_ID"]
+    if "camera_session" not in st.session_state:
+        st.session_state.camera_session = 0
 
+    if st.button("🔄 إعادة تهيئة اتصال الكاميرا"):
+        st.session_state.camera_session += 1
+        st.rerun()
     webrtc_streamer(
         key=f"elderlycare-camera-{facing_mode}-{st.session_state.get('camera_session', 0)}",
         mode=WebRtcMode.SENDRECV,
