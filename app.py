@@ -905,7 +905,7 @@ elif page == "الكاميرا المباشرة":
         async_processing=True
     )
 
-        @st.fragment(run_every="1s")
+    @st.fragment(run_every="1s")
     def show_camera_status():
         if ctx.video_processor is None:
             st.info("بانتظار تشغيل الكاميرا...")
