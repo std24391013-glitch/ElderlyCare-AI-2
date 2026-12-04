@@ -905,11 +905,6 @@ elif page == "الكاميرا المباشرة":
         async_processing=True
     )
 
-if ctx and ctx.video_processor:
-    processor = ctx.video_processor
-    current_status = processor.latest_status
-
-    st.write("حالة الشخص:", current_status)
 # =====================================
 # 14. About Page
 # =====================================
