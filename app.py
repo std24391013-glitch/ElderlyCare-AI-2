@@ -905,7 +905,12 @@ elif page == "الكاميرا المباشرة":
         async_processing=True
     )
     if ctx.video_processor:
-        st.write("حالة المعالج:", ctx.video_processor.latest_status)
+    current_status = ctx.video_processor.latest_status
+
+    if current_status == "Check Required":
+        st.error("⚠️ تنبيه: الحالة تحتاج إلى تحقق بشري")
+    else:
+        st.info(f"حالة النظام: {current_status}")
 # =====================================
 # 14. About Page
 # =====================================
