@@ -877,7 +877,7 @@ elif page == "الكاميرا المباشرة":
             "لتفعيل التنبيهات."
         )
 
-    ctx=webrtc_streamer(
+    webrtc_streamer(
         key=f"elderlycare-camera-{facing_mode}",
         mode=WebRtcMode.SENDRECV,
         rtc_configuration={
