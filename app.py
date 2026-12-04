@@ -281,101 +281,114 @@ class LiveCameraProcessor(VideoProcessorBase):
 
                 height, width = image.shape[:2]
 
+                
                 bone_labels = {
-    0: "NOSE",
-    1: "L EYE INNER",
-    2: "L EYE",
-    3: "L EYE OUTER",
-    4: "R EYE INNER",
-    5: "R EYE",
-    6: "R EYE OUTER",
-    7: "L EAR",
-    8: "R EAR",
-    9: "MOUTH L",
-    10: "MOUTH R",
-    11: "L SHOULDER",
-    12: "R SHOULDER",
-    13: "L ELBOW",
-    14: "R ELBOW",
-    15: "L WRIST",
-    16: "R WRIST",
-    17: "L PINKY",
-    18: "R PINKY",
-    19: "L INDEX",
-    20: "R INDEX",
-    21: "L THUMB",
-    22: "R THUMB",
-    23: "L HIP",
-    24: "R HIP",
-    25: "L KNEE",
-    26: "R KNEE",
-    27: "L ANKLE",
-    28: "R ANKLE",
-    29: "L HEEL",
-    30: "R HEEL",
-    31: "L FOOT INDEX",
-    32: "R FOOT INDEX"
+                    0: "NOSE",
+                    1: "L EYE INNER",
+                    2: "L EYE",
+                    3: "L EYE OUTER",
+                    4: "R EYE INNER",
+                    5: "R EYE",
+                    6: "R EYE OUTER",
+                    7: "L EAR",
+                    8: "R EAR",
+                    9: "MOUTH L",
+                    10: "MOUTH R",
+                    11: "L SHOULDER",
+                    12: "R SHOULDER",
+                    13: "L ELBOW",
+                    14: "R ELBOW",
+                    15: "L WRIST",
+                    16: "R WRIST",
+                    17: "L PINKY",
+                    18: "R PINKY",
+                    19: "L INDEX",
+                    20: "R INDEX",
+                    21: "L THUMB",
+                    22: "R THUMB",
+                    23: "L HIP",
+                    24: "R HIP",
+                    25: "L KNEE",
+                    26: "R KNEE",
+                    27: "L ANKLE",
+                    28: "R ANKLE",
+                    29: "L HEEL",
+                    30: "R HEEL",
+                    31: "L FOOT INDEX",
+                    32: "R FOOT INDEX"
                 }
 
-                for start, end in connections:
+                height, width = image.shape[:2]
+                overlay = image.copy()
 
-                    p1 = points[start]
-                    p2 = points[end]
+                left_items = [0, 1, 2, 3, 7, 9, 11, 13, 15,
+                              17, 19, 21, 23, 25, 27, 29, 31]
 
-                    if (
-                        getattr(p1, "visibility", 0.0) >= 0.5
-                        and getattr(p2, "visibility", 0.0) >= 0.5
-                    ):
+                right_items = [4, 5, 6, 8, 10, 12, 14, 16,
+                               18, 20, 22, 24, 26, 28, 30, 32]
 
-                        x1 = int(p1.x * width)
-                        y1 = int(p1.y * height)
+                panel_width = min(165, width // 3)
+                top = 45
+                bottom = height - 15
 
-                        x2 = int(p2.x * width)
-                        y2 = int(p2.y * height)
+                cv2.rectangle(
+                    overlay, (0, top),
+                    (panel_width, bottom), (20, 20, 20), -1
+                )
 
-                        cv2.line(
-                            image,
-                            (x1, y1),
-                            (x2, y2),
-                            (25, 25, 25),
-                            9
-                        )
+                cv2.rectangle(
+                    overlay, (width - panel_width, top),
+                    (width, bottom), (20, 20, 20), -1
+                )
 
-                        cv2.line(
-                            image,
-                            (x1, y1),
-                            (x2, y2),
-                            color,
-                            5
-                        )
+                image[:] = cv2.addWeighted(
+                    overlay, 0.72, image, 0.28, 0
+                )
 
-                for point_index, point in enumerate(points):
+                for side, items in [
+                    ("left", left_items),
+                    ("right", right_items)
+                ]:
+                    for row, point_index in enumerate(items):
+                        point = points[point_index]
 
-                    if getattr(point, "visibility", 0.0) >= 0.5:
+                        if getattr(point, "visibility", 0.0) < 0.5:
+                            continue
 
                         x = int(point.x * width)
                         y = int(point.y * height)
 
-                        cv2.circle(
-                            image,
-                            (x, y),
-                            5,
-                            color,
-                            -1
+                        row_y = top + 18 + row * (
+                            (bottom - top - 25) // len(items)
                         )
 
-                        if point_index in bone_labels:
+                        if side == "left":
+                            text_x = 8
+                            line_end = panel_width
+                        else:
+                            text_x = width - panel_width + 8
+                            line_end = width - panel_width
 
-                            cv2.putText(
-                                image,
-                                bone_labels[point_index],
-                                (x + 8, y - 8),
-                                cv2.FONT_HERSHEY_SIMPLEX,
-                                0.35,
-                                color,
-                                1,
-                                cv2.LINE_AA
-                            )
+                        cv2.circle(
+                            image, (x, y), 5, color, -1
+                        )
+
+                        cv2.line(
+                            image, (x, y),
+                            (line_end, row_y),
+                            color, 1
+                        )
+
+                        cv2.putText(
+                            image,
+                            bone_labels[point_index],
+                            (text_x, row_y - 3),
+                            cv2.FONT_HERSHEY_SIMPLEX,
+                            0.42,
+                            (255, 255, 255),
+                            1,
+                            cv2.LINE_AA
+                        )
 
             cv2.putText(
                 image,
