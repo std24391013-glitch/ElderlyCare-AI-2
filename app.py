@@ -6,6 +6,7 @@ import tempfile
 import cv2
 import mediapipe as mp
 import streamlit as st
+st.write("Streamlit Version:", st.__version__)
 import requests
 import av
 import plotly.graph_objects as go
