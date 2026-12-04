@@ -811,7 +811,7 @@ elif page == "الكاميرا المباشرة":
     token = st.secrets["TG_TOKEN"]
     chat_id = st.secrets["CHAT_ID"]
 
-        webrtc_streamer(
+    webrtc_streamer(
         key=f"elderlycare-camera-{facing_mode}",
         mode=WebRtcMode.SENDRECV,
         rtc_configuration={
