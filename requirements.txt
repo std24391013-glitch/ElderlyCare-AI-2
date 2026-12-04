@@ -3,6 +3,6 @@ streamlit
 mediapipe==0.10.21
 numpy==1.26.4
 requests
-streamlit-webrtc
+streamlit-webrtc==0.77.0
 plotly
 
