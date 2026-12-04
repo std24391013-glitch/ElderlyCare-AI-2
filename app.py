@@ -1013,7 +1013,8 @@ elif page == "الكاميرا المباشرة":
             }}
         }})();
         </script>
-        """, unsafe_allow_javascript=True)    show_camera_status()
+        """, unsafe_allow_javascript=True)
+        show_camera_status()
 
 # =====================================
 # 14. About Page
