@@ -8,7 +8,10 @@ from types import SimpleNamespace
 class PoseDetector:
 
     def __init__(self):
-        model_path = "/content/ElderlyCareAI/pose_landmarker.task"
+        model_path = os.path.join(
+    os.path.dirname(os.path.abspath(__file__)),
+    "pose_landmarker.task"
+        )
 
         options = vision.PoseLandmarkerOptions(
             base_options=python.BaseOptions(
