@@ -3,7 +3,6 @@ import os
 import time
 import tempfile
 
-import cv2
 import mediapipe as mp
 import streamlit as st
 import requests
