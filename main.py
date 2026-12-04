@@ -811,26 +811,33 @@ elif page == "الكاميرا المباشرة":
     token = st.secrets["TG_TOKEN"]
     chat_id = st.secrets["CHAT_ID"]
 
-    webrtc_streamer(
+        webrtc_streamer(
         key=f"elderlycare-camera-{facing_mode}",
         mode=WebRtcMode.SENDRECV,
+        rtc_configuration={
+            "iceServers": [
+                {
+                    "urls": [
+                        "stun:stun.l.google.com:19302"
+                    ]
+                }
+            ]
+        },
         video_processor_factory=lambda: LiveCameraProcessor(
             token,
             chat_id
         ),
         media_stream_constraints={
-    "video": {
-        "facingMode": facing_mode,
-        "width": {"ideal": 1280},
-        "height": {"ideal": 720},
-        "frameRate": {"ideal": 30}
-    },
-    "audio": False
-},
-        
+            "video": {
+                "facingMode": facing_mode,
+                "width": {"ideal": 640},
+                "height": {"ideal": 480},
+                "frameRate": {"ideal": 20}
+            },
+            "audio": False
+        },
         async_processing=True
-    )
-
+        )
     
     # =====================================
 # 13. About Page
