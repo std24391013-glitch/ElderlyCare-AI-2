@@ -904,7 +904,8 @@ elif page == "الكاميرا المباشرة":
         },
         async_processing=True
     )
-
+    if ctx.video_processor:
+        st.write("حالة المعالج:", ctx.video_processor.latest_status)
 # =====================================
 # 14. About Page
 # =====================================
