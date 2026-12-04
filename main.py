@@ -812,7 +812,7 @@ elif page == "الكاميرا المباشرة":
     chat_id = st.secrets["CHAT_ID"]
 
     webrtc_streamer(
-        key=f"elderlycare-camera-{facing_mode}",
+        key=f"elderlycare-camera-{facing_mode}-{st.session_state.get('camera_session', 0)}",
         mode=WebRtcMode.SENDRECV,
         rtc_configuration={
             "iceServers": [
