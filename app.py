@@ -207,6 +207,7 @@ class LiveCameraProcessor(VideoProcessorBase):
         self.alert_sent = False
         self.latest_posture = "Waiting"
         self.latest_status = "Waiting"
+        self.alarm_active = False
 
     def send_telegram_alert(self):
 
