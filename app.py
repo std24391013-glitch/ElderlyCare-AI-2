@@ -905,6 +905,7 @@ elif page == "الكاميرا المباشرة":
         },
         async_processing=True
     )
+
     @st.fragment(run_every="1s")
     def show_camera_status():
         if ctx.video_processor is None:
@@ -918,7 +919,17 @@ elif page == "الكاميرا المباشرة":
         else:
             st.info(f"حالة النظام: {current_status}")
 
+        if "alarm_muted" not in st.session_state:
+            st.session_state.alarm_muted = False
+
+        if st.button("🔇 إيقاف الصوت", key="stop_alarm"):
+            st.session_state.alarm_muted = True
+
+        if st.button("🔊 تفعيل الصوت", key="enable_alarm"):
+            st.session_state.alarm_muted = False
+
     show_camera_status()
+
 # =====================================
 # 14. About Page
 # =====================================
