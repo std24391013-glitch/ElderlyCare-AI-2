@@ -377,16 +377,18 @@ class LiveCameraProcessor(VideoProcessorBase):
                 2
             )
 
-        except Exception:
-            cv2.putText(
-                image,
-                "Pose processing error",
-                (20, 40),
-                cv2.FONT_HERSHEY_SIMPLEX,
-                0.65,
-                (0, 0, 255),
-                2
-            )
+        except Exception as e:
+    print("CAMERA ERROR:", repr(e))
+
+    cv2.putText(
+        image,
+        "Pose processing error",
+        (20, 40),
+        cv2.FONT_HERSHEY_SIMPLEX,
+        0.65,
+        (0, 0, 255),
+        2
+    )
 
         return av.VideoFrame.from_ndarray(
             image,
