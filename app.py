@@ -6,7 +6,6 @@ import tempfile
 import cv2
 import mediapipe as mp
 import streamlit as st
-import streamlit.components.v1 as components
 import requests
 import av
 import plotly.graph_objects as go
